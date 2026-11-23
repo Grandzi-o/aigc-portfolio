@@ -1,0 +1,146 @@
+[
+  {
+    "slug": "neo-silk",
+    "type": "design",
+    "title": "新丝绸 2025 // 高定数字时装画册",
+    "category": "商业视觉",
+    "year": "2025",
+    "cover": "/media/b790aa6a1b54583e.jpg",
+    "background": "为高端新锐时装屋打造的AI全流程虚拟模特与概念面料画册。",
+    "tools": "Midjourney V6.1 + SDXL 微调模型",
+    "placeholder": true,
+    "gallery": [
+      "/media/30a21b7923c0a1e5.jpg",
+      "/media/585d7243024d03ed.jpg",
+      "/media/ab8e310959b8e82b.jpg",
+      "/media/c8f92e83b2028ffa.jpg"
+    ]
+  },
+  {
+    "slug": "electric-surge",
+    "type": "design",
+    "title": "极速电涌 // 潮流能量饮料主视觉",
+    "category": "商业视觉",
+    "year": "2025",
+    "cover": "/media/2b748b45da8dda56.jpg",
+    "background": "天猫超级品牌日S级视觉策划，高能量电荷微距流体与易拉罐爆裂动势。",
+    "tools": "Stable Diffusion 3 + 3D渲染底托",
+    "placeholder": true
+  },
+  {
+    "slug": "cyber-deity",
+    "type": "design",
+    "title": "赛博神祇 // 东方朋克IP概念设定",
+    "category": "人物与角色",
+    "year": "2024",
+    "cover": "/media/7916dace239fd602.jpg",
+    "background": "传统民间信仰造像神格与仿生机能装甲的碰撞，构建具备可拓展性与多面视图的三维角色概念体系。",
+    "tools": "自定义LoRA权重 + IP三视图工作流",
+    "placeholder": true
+  },
+  {
+    "slug": "neural-sanctuary",
+    "type": "design",
+    "title": "神经元秘境 // 生物荧光异星空间",
+    "category": "场景与空间",
+    "year": "2024",
+    "cover": "/media/e0d5a69c30526213.jpg",
+    "background": "为线下新媒体沉浸展馆构思的多维生物建筑，结合菌丝体发光特性与流体建筑。",
+    "tools": "Midjourney V6 + Gigapixel 16X超分",
+    "placeholder": true
+  },
+  {
+    "slug": "acid-type",
+    "type": "design",
+    "title": "酸性重构 // 3D立体实验字体实验",
+    "category": "平面与品牌",
+    "year": "2024",
+    "cover": "/media/e579de670424dff9.jpg",
+    "background": "探索汉字字形在液态水银与晶体材质中的解构与重组，深度映射生成。",
+    "tools": "ControlNet Depth + C4D混合渲染",
+    "placeholder": true
+  },
+  {
+    "slug": "beyond-the-horizon",
+    "type": "design",
+    "title": "地平线之外 // 超现实沙漠巨构景观",
+    "category": "创意视觉",
+    "year": "2024",
+    "cover": "/media/fa55197c8ebbf8d7.jpg",
+    "background": "探讨文明遗迹与终极科技在荒芜自然中的诗意碰撞，推演光影大气衰减。",
+    "tools": "Midjourney V6.0 RAW 模式",
+    "placeholder": true
+  },
+  {
+    "slug": "cyber-car",
+    "type": "video",
+    "title": "赛博智能跑车 2049 // 概念宣发短片",
+    "category": "商业广告",
+    "duration": "01:45",
+    "tools": "可灵 AI + Runway Gen-3 + Topaz 视频超分 + 达芬奇调色",
+    "cover": "/media/f0f813c933b9f07a.jpg",
+    "video": "",
+    "placeholder": true,
+    "background": "以多模态扩散生成重构未来机械空气动力学，精准把控车身光泽、雨雾气流轨迹与超声速推背感的镜头语言。"
+  },
+  {
+    "slug": "fluid-dream",
+    "type": "video",
+    "title": "流体幻梦 // AI高定时装动态概念",
+    "category": "视觉影像",
+    "duration": "00:30 // 4K",
+    "tools": "Midjourney v6 + Luma Dream Machine + After Effects",
+    "cover": "/media/69eeda8dac550b27.jpg",
+    "video": "",
+    "placeholder": true,
+    "background": "针对巴黎时装周先锋概念提案设计，展现零重力液态光感面料与人物动态的张力。"
+  },
+  {
+    "slug": "obsidian-files",
+    "type": "video",
+    "title": "黑曜石档案 // 沉浸式科幻故事短片",
+    "category": "创意短片",
+    "duration": "03:12 // 4K",
+    "tools": "Runway Gen-3 + Kling AI + Suno AI 原创配乐 + Premiere",
+    "cover": "/media/14a39589cd3de1b1.jpg",
+    "video": "",
+    "placeholder": true,
+    "background": "完整独立叙事短片。从分镜脚本、角色一致性绑定到世界观生成，探索纯 AI 影视叙事极限。"
+  },
+  {
+    "slug": "kira",
+    "type": "video",
+    "title": "虚拟偶像：KIRA 现场首秀",
+    "category": "动画与角色",
+    "duration": "00:45 // 4K",
+    "tools": "LivePortrait + ComfyUI AnimateDiff + Blender 场景融合",
+    "cover": "/media/005061af9e633d33.jpg",
+    "video": "",
+    "placeholder": true,
+    "background": "多姿态动作迁移与精细面部表情驱动，解决虚拟人物“恐怖谷效应”的商业级落地成果。"
+  },
+  {
+    "slug": "lemon-tea",
+    "type": "video",
+    "title": "极速暴风柠檬茶 // 竖屏爆款广告",
+    "category": "新媒体内容",
+    "duration": "00:15 // 竖屏 9:16",
+    "tools": "可灵 AI 运镜控制 + SDXL + 调色大师",
+    "cover": "/media/158d87a30f85503a.jpg",
+    "video": "",
+    "placeholder": true,
+    "background": "饮品快消行业 2 秒抓人黄金法则，水花爆破、冰块撞击动态一气呵成，全网播放破千万。"
+  },
+  {
+    "slug": "neural-motion",
+    "type": "video",
+    "title": "神经元流动 // 纯生成式动态音画",
+    "category": "视觉影像",
+    "duration": "01:10 // 4K",
+    "tools": "TouchDesigner + Deforum Stable Diffusion + 频谱音频映射",
+    "cover": "/media/82be0b5a1000b67d.jpg",
+    "video": "",
+    "placeholder": true,
+    "background": "声波频谱驱动的无损数学神经元分形演进，专为美术馆沉浸式巨幕与环绕声展演定制。"
+  }
+]
