@@ -1,0 +1,292 @@
+{
+  "works": [
+    {
+      "id": "drama-zh-1",
+      "title": "首富家的野生千金",
+      "category": "drama",
+      "summary": "第一集 · 中文",
+      "video": "/media/short-dramas/drama-zh-1.mp4"
+    },
+    {
+      "id": "drama-zh-2",
+      "title": "真千金重生，全家觉醒",
+      "category": "drama",
+      "summary": "第一集 · 中文",
+      "video": "/media/short-dramas/drama-zh-2.mp4"
+    },
+    {
+      "id": "drama-ja-1",
+      "title": "その日まで",
+      "category": "drama",
+      "summary": "第一集 · 日语",
+      "video": "/media/short-dramas/drama-ja-1.mp4"
+    },
+    {
+      "id": "drama-ja-2",
+      "title": "「喧嘩すら面倒…」浮気男とぶりっ子に部屋を奪われた超美人、黙ってマンションを現金一括購入し起業で大成功！今更泣きつく元彼を完全絶縁！",
+      "category": "drama",
+      "summary": "第一集 · 日语",
+      "video": "/media/short-dramas/drama-ja-2.mp4"
+    },
+    {
+      "id": "drama-en-1",
+      "title": "From a poor student to a Billionaire",
+      "category": "drama",
+      "summary": "第一集 · 英语",
+      "video": "/media/short-dramas/drama-en-1.mp4"
+    },
+    {
+      "id": "drama-en-2",
+      "title": "Village Called Her a Witch… She Was the Lost Princess All Along",
+      "category": "drama",
+      "summary": "第一集 · 英语",
+      "video": "/media/short-dramas/drama-en-2.mp4"
+    },
+    {
+      "id": "train-robbery",
+      "title": "火车劫案",
+      "category": "drama",
+      "summary": "AI短剧",
+      "video": "/media/short-dramas/train-robbery.mp4",
+      "cover": "/media/cases/train-robbery/火车外景.png"
+    },
+    {
+      "id": "ad-tvc-1",
+      "title": "智能大屏",
+      "category": "ad",
+      "summary": "TVC广告",
+      "video": "/media/commercial/ad-tvc-1.mp4"
+    },
+    {
+      "id": "ad-tvc-2",
+      "title": "NOTHING CMF X TYAKASHA",
+      "category": "ad",
+      "summary": "TVC广告",
+      "video": "/media/commercial/ad-tvc-2.mp4"
+    },
+    {
+      "id": "ad-product-1",
+      "title": "倍思耳机",
+      "category": "ad",
+      "summary": "带货",
+      "video": "/media/commercial/ad-product-1.mp4"
+    },
+    {
+      "id": "ad-product-2",
+      "title": "宫主玉妆皂",
+      "category": "ad",
+      "summary": "带货",
+      "video": "/media/commercial/ad-product-2.mp4"
+    },
+    {
+      "id": "ad-product-3",
+      "title": "蓝翡翠奢石餐桌",
+      "category": "ad",
+      "summary": "带货",
+      "video": "/media/commercial/ad-product-3.mp4"
+    },
+    {
+      "id": "ad-product-4",
+      "title": "欧诗漫",
+      "category": "ad",
+      "summary": "带货",
+      "video": "/media/commercial/ad-product-4.mp4"
+    },
+    {
+      "id": "ad-product-5",
+      "title": "欧颜仕",
+      "category": "ad",
+      "summary": "带货",
+      "video": "/media/commercial/ad-product-5.mp4"
+    },
+    {
+      "id": "ad-product-6",
+      "title": "五黑丸",
+      "category": "ad",
+      "summary": "带货",
+      "video": "/media/commercial/ad-product-6.mp4"
+    },
+    {
+      "id": "ad-product-7",
+      "title": "一吸瘦",
+      "category": "ad",
+      "summary": "带货",
+      "video": "/media/commercial/ad-product-7.mp4"
+    },
+    {
+      "id": "shudao-nan",
+      "title": "蜀道难",
+      "category": "drama",
+      "summary": "AI短片",
+      "video": "/media/short-dramas/shudao-nan.mp4"
+    },
+    {
+      "id": "long-march-1934",
+      "title": "长征1934",
+      "category": "drama",
+      "summary": "AI短片",
+      "video": "/media/short-dramas/long-march-1934.mp4"
+    },
+    {
+      "id": "nation-competition",
+      "title": "国运大赛",
+      "category": "creative",
+      "summary": "AI影游",
+      "video": "/media/creative/nation-competition.mp4"
+    },
+    {
+      "id": "call-me-the-boss",
+      "title": "叫我话事人",
+      "category": "creative",
+      "summary": "AI影游",
+      "video": "/media/creative/call-me-the-boss.mp4"
+    },
+    {
+      "id": "endless-winter",
+      "title": "无尽冬日",
+      "category": "creative",
+      "summary": "AI影游",
+      "video": "/media/creative/endless-winter.mp4"
+    }
+  ],
+  "cases": [
+    {
+      "workId": "train-robbery",
+      "sections": [
+        {
+          "title": "项目简介",
+          "text": "《火车劫案》是一部以列车为主要场景的 AI 短剧。以下展示角色、场景和道具素材，以及最终成片。"
+        },
+        {
+          "title": "剧本",
+          "script": [
+            "民国年间",
+            "前面这几节车厢装饰都比后面的精美一些，因为这里的乘客都是条件优渥的，各个都是西装革履、长裙、貂皮，上层社会的人物。",
+            "土匪们也瞅准了这几节车厢，快马加鞭，赶上了火车，他们一个个身手敏捷，用枪托打碎车窗，飞身闯入，见人就抢，胆敢反抗就一枪毙命。",
+            "有个土匪朝着一个千金小姐模样的女孩扑去，被顾德白一枪打死，一时间车上乘客四散而逃，还有人直接跳了车。",
+            "混乱中，顾德白一节车厢一节车厢地往前赶，快到车头时，进入了一节餐车车厢，里面只有一个扎长辫、穿马裤、套长靴的女孩，手持双枪，像个牛仔，护着身后的四个大皮箱。",
+            "顾德白刚要搭话，女孩二话不说开枪就打。",
+            "幸亏顾德白躲闪及时，才躲过一劫，\"自己人！放枪的不要！\"",
+            "女孩以为他是日本人，打得更凶了。",
+            "打着打着，车顶传来异响，有土匪攀上了车顶，紧接着一只飞爪飞进来，正好勾住了一只大皮箱，就要往外来，女孩急忙抽出腿上匕首，割断。",
+            "冷不防又有两只飞爪飞射进来，要勾走另两个皮箱，女孩腾不开手，眼看皮箱就要被勾走，顾德白出手了，对着车顶连开数枪，只听一声惨叫，一个土匪跌落火车。",
+            "女孩也效仿顾德白，对着车顶开枪，赶走了土匪。",
+            "\"你是什么人？\"女孩卸去了对顾德白的敌意。",
+            "\"我还想问你呢！\"顾德白还在生她的气。",
+            "突然，火车一个急停，顾德白没有站稳，跪倒在了女孩面前，行了个大礼。",
+            "\"我叫夏侯琳，阁下免礼，怎么称呼？\"夏侯琳伸手将顾德白拽起。",
+            "\"叫我老白就行，\"顾德白尴尬起身，把头探出车窗，看到火车被逼停了，大批的土匪蜂拥而上，登上了火车，很快，两头车厢处传来了哭喊声、求饶声。",
+            "顾德白看夏侯琳对四肢皮箱很是在乎，问道：\"这箱子里装的什么？\"",
+            "\"文物。\"夏侯琳开始给枪装子弹。",
+            "\"考古的还是盗墓贼？\"",
+            "\"这些是从盗墓贼手里抢来的，要送去上海博物馆。\"夏侯琳回道。",
+            "\"所以，这些土匪其实是冲你来的？想半路截胡？\"顾德白推测道。",
+            "夏侯琳点点头，突然抬手对着顾德白就是一枪，原来一个土匪悄摸摸来到了顾德白身后。",
+            "子弹擦着顾德白的耳朵划过，又破了一个口。",
+            "\"喂！下次开枪前，能不能先说一声！\""
+          ]
+        },
+        {
+          "title": "人物资产",
+          "text": "角色设定涵盖顾德白、夏侯琳、千金小姐、土匪头目和土匪喽啰。",
+          "images": [
+            {
+              "src": "/media/cases/train-robbery/顾德白.png",
+              "alt": "顾德白"
+            },
+            {
+              "src": "/media/cases/train-robbery/夏侯琳.png",
+              "alt": "夏侯琳"
+            },
+            {
+              "src": "/media/cases/train-robbery/千金小姐.png",
+              "alt": "千金小姐"
+            },
+            {
+              "src": "/media/cases/train-robbery/土匪头目.png",
+              "alt": "土匪头目"
+            },
+            {
+              "src": "/media/cases/train-robbery/土匪喽啰.png",
+              "alt": "土匪喽啰"
+            }
+          ]
+        },
+        {
+          "title": "场景资产",
+          "text": "场景覆盖列车外景、车顶、餐车和豪华乘客车厢。",
+          "images": [
+            {
+              "src": "/media/cases/train-robbery/火车外景.png",
+              "alt": "火车外景"
+            },
+            {
+              "src": "/media/cases/train-robbery/火车顶部.png",
+              "alt": "火车顶部"
+            },
+            {
+              "src": "/media/cases/train-robbery/火车餐车.png",
+              "alt": "火车餐车"
+            },
+            {
+              "src": "/media/cases/train-robbery/豪华乘客车厢.png",
+              "alt": "豪华乘客车厢"
+            }
+          ]
+        },
+        {
+          "title": "道具资产",
+          "text": "道具包括行李、器物和片中动作场面使用的道具。",
+          "images": [
+            {
+              "src": "/media/cases/train-robbery/大皮箱.png",
+              "alt": "大皮箱"
+            },
+            {
+              "src": "/media/cases/train-robbery/青花瓷瓶.png",
+              "alt": "青花瓷瓶"
+            },
+            {
+              "src": "/media/cases/train-robbery/青铜鼎.png",
+              "alt": "青铜鼎"
+            },
+            {
+              "src": "/media/cases/train-robbery/玉佩.png",
+              "alt": "玉佩"
+            },
+            {
+              "src": "/media/cases/train-robbery/飞爪.png",
+              "alt": "飞爪"
+            },
+            {
+              "src": "/media/cases/train-robbery/匕首.png",
+              "alt": "匕首"
+            },
+            {
+              "src": "/media/cases/train-robbery/步枪.png",
+              "alt": "步枪"
+            },
+            {
+              "src": "/media/cases/train-robbery/自动手枪.png",
+              "alt": "自动手枪"
+            },
+            {
+              "src": "/media/cases/train-robbery/左轮手枪.png",
+              "alt": "左轮手枪"
+            }
+          ]
+        },
+        {
+          "title": "后期剪辑",
+          "text": "剪辑时间线展示了镜头片段、音频波形和字幕轨道。",
+          "images": [
+            {
+              "src": "/media/cases/train-robbery/editing-timeline.png",
+              "alt": "《火车劫案》剪辑时间线截图"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

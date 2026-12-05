@@ -10,8 +10,16 @@
   "experience": [],
   "projectExperience": [],
   "skills": [],
-  "aiTools": [],
-  "productionSoftware": [],
+  "aiTools": [
+    "即梦",
+    "LibTV",
+    "ChatGPT"
+  ],
+  "productionSoftware": [
+    "PS",
+    "Adobe Illustrator",
+    "Adobe After Effects"
+  ],
   "introVideo": "/media/harborlux-tilt.mp4",
   "introPoster": "",
   "philosophy": "",
