@@ -1,124 +1,160 @@
-const categoryLabels = {
-  design: { 商业视觉: 'Commercial Visual', 创意视觉: 'Creative Visual', 人物与角色: 'Character Design', 场景与空间: 'Environment Design', 平面与品牌: 'Graphic & Branding' },
-  video: { 商业广告: 'Commercial Film', 创意短片: 'Creative Film', 视觉影像: 'Visual Motion', 动画与角色: 'Animation', 新媒体内容: 'Social Content' },
-}
+const videoCategories = ['商业广告', '真人短剧', 'AI 漫剧', 'AI 影游', '创意实验']
+const assetCategories = ['人物资产', '场景资产', '道具资产', '产品视觉']
 
-const projectPath = project => '/' + project.type + '/' + project.slug + '/'
-const actionClass = 'inline-flex items-center gap-space-xs rounded-full bg-primary-container text-on-primary-fixed px-space-md py-2 font-label-lg text-label-lg'
-const note = '示例作品 · Stitch 设计占位'
+export const projectPath = project => '/' + project.type + '/' + project.slug + '/'
 
-function image($, url, alt) {
-  return $('<img class="h-full w-full object-cover" decoding="async">').attr({ src: url, alt })
-}
+const text = ($, tag, value) => $(tag).text(value)
+const link = ($, label, href) => text($, '<a class="portfolio-button"></a>', label).attr('href', href)
+const image = ($, src, alt) => $('<img loading="lazy" decoding="async">').attr({ src, alt })
 
-export function renderArchive($, type, projects, contact) {
-  const entries = projects.filter(project => project.type === type)
-  const filters = $('.filter-btn, #video-filter-bar [data-filter]')
-  const selected = { all: '全部' + (type === 'design' ? '作品' : '视频'), ...categoryLabels[type] }
-  filters.each((i, node) => {
-    const category = Object.keys(selected)[i]
-    const count = entries.filter(p => category === 'all' || p.category === category).length
-    $(node).attr({ 'data-filter': category, 'aria-pressed': String(i === 0), type: 'button' })
-      .text(category === 'all' ? selected.all + ' (' + count + ')' : selected[category] + ' / ' + category + ' (' + count + ')')
-  })
-  filters.parent().addClass('filter-bar')
-  $('#project-modal, #video-modal').remove()
-  $('main h1').first().after('<p class="archive-note">标记为示例的内容来自 Stitch 设计稿。</p>')
-  const grid = type === 'design' ? $('#gallery-container') : $('#video-grid')
-  const originalCards = (type === 'design' ? $('.gallery-card') : $('#video-grid .video-item')).toArray()
-  const featured = $('section.video-item').first()
-  grid.empty()
-  if (type === 'design') {
-    $('main span').filter((_, item) => $(item).text().trim() === '48+').parent().remove()
-    $('a[onclick*="triggerPdfDownload"]').each((_, link) => {
-      if (contact.resume) $(link).attr({ href: contact.resume, download: '' })
-      else $(link).remove()
-    })
+function section($, title, value) {
+  const block = $('<section class="portfolio-panel"></section>').append(text($, '<h2></h2>', title))
+  if (Array.isArray(value) && value.length) {
+    const list = $('<ul></ul>')
+    for (const item of value) list.append(text($, '<li></li>', item))
+    return block.append(list)
   }
-  entries.forEach((project, index) => {
-    const isFeatured = type === 'video' && index === 0 && featured.length
-    const card = isFeatured ? featured : $(originalCards[(type === 'video' ? index - 1 : index) % originalCards.length]).clone()
-    card.attr({ 'data-project': project.slug, 'data-category': project.category })
-    const heading = card.find('h2, h4').first()
-    heading.empty().append($('<a></a>').attr('href', projectPath(project)).text('《' + project.title + '》'))
-    const cover = card.find('img, [style*="background-image"]').first()
-    if (cover.is('img')) cover.attr({ src: project.cover, alt: project.title, loading: index > 1 ? 'lazy' : 'eager' })
-    else cover.attr('style', 'background-image: url(' + JSON.stringify(project.cover) + ')').attr({ role: 'img', 'aria-label': project.title })
-    card.find('p').first().text(project.background || '项目说明待补充')
-    card.find('span, div').each((_, node) => {
-      const element = $(node)
-      if (element.children().length) return
-      const label = element.text().trim()
-      if (Object.keys(categoryLabels[type]).includes(label)) element.text(project.category)
-      if (/^\d\d:\d\d/.test(label)) element.text(project.duration || '时长待补充')
-      if (/^客户：|^PROJECT #|^20\d\d$/.test(label)) element.text(project.year || '')
-    })
-    if (project.placeholder) heading.after('<small class="archive-note">' + note + '</small>')
-    if (type === 'design') card.find('a[onclick]').attr('href', projectPath(project))
-    else {
-      if (isFeatured) {
-        const toolLabel = card.find('span').filter((_, el) => $(el).text().trim() === '完整技术管线：').first()
-        toolLabel.parent().empty().append($('<span class="font-bold"></span>').text('使用工具 · ' + (project.tools || '待补充')))
-        card.find('span').filter((_, el) => $(el).text().trim().startsWith('商业广告 ·')).text(project.category)
-      } else {
-        card.children().last().children().last().empty().append(
-          $('<span class="font-label-sm text-label-sm text-outline"></span>').text('使用工具'),
-          $('<span class="font-bold"></span>').text(project.tools || '待补充'),
-        )
-      }
-      card.find('button[onclick]').each((i, button) => {
-        if (i === 0) $(button).attr({ type: 'button', 'data-play': '', 'data-title': project.title, 'data-video': project.video || '', 'data-poster': project.cover, 'aria-label': '播放 ' + project.title })
-        else $(button).replaceWith($('<a></a>').addClass(actionClass).attr('href', projectPath(project)).text('查看项目详情'))
-      })
-      if (!isFeatured) card.find('h4').parent().append($('<a class="text-primary font-bold"></a>').attr('href', projectPath(project)).text('查看项目详情'))
+  return block.append(text($, '<p></p>', value?.length ? value : '资料待补充'))
+}
+
+function filters($, categories) {
+  const bar = $('<div class="portfolio-filters" role="group" aria-label="分类筛选"></div>')
+  for (const [index, category] of ['all', ...categories].entries()) {
+    bar.append(text($, '<button type="button"></button>', index ? category : '全部作品')
+      .attr({ 'data-filter': category, 'aria-pressed': String(index === 0) }))
+  }
+  return bar
+}
+
+function workCard($, project, playback) {
+  const card = $('<article class="portfolio-card"></article>')
+    .attr('data-category', project.category)
+  const action = playback ? $('<a data-play class="work-card-action"></a>') : $('<a class="work-card-action"></a>')
+  action.attr('href', projectPath(project))
+  if (playback) action.attr({
+    'data-video': project.video || '',
+    'data-poster': project.cover || '',
+    'data-title': project.title,
+    'data-kind': project.category,
+    'data-summary': project.summary || project.background || '',
+  })
+  if (project.cover) action.append(image($, project.cover, ''))
+  const copy = $('<div class="portfolio-copy"></div>').append(
+    text($, '<p class="portfolio-meta"></p>', [project.category, project.duration].filter(Boolean).join(' · ')),
+    text($, '<h2></h2>', project.title),
+  )
+  if (project.tools?.length) copy.append(text($, '<p></p>', '使用工具 · ' + [].concat(project.tools).join('、')))
+  if (project.summary || project.background) copy.append(text($, '<p></p>', project.summary || project.background))
+  copy.append(text($, '<span class="portfolio-cta"></span>', playback ? '播放作品' : '查看项目案例'))
+  return card.append(action.append(copy))
+}
+
+function lightbox($) {
+  $('body').append('<dialog class="portfolio-dialog" data-lightbox aria-labelledby="asset-title"><button class="dialog-close" type="button" data-close aria-label="关闭大图">×</button><h2 id="asset-title"></h2><img alt=""><p data-asset-project></p><div class="lightbox-controls"><button type="button" data-step="-1">上一张</button><button type="button" data-step="1">下一张</button></div></dialog>')
+}
+
+function assetCard($, asset, project) {
+  return $('<article class="portfolio-card asset-card"></article>').attr('data-category', asset.category)
+    .append($('<button type="button" data-asset></button>').attr({
+      'data-image': asset.src, 'data-title': asset.name, 'data-owner': project.title,
+    }).append(image($, asset.src, ''), $('<div class="portfolio-copy"></div>').append(
+      text($, '<h2></h2>', asset.name), text($, '<p></p>', project.title),
+    )))
+}
+
+function renderWork($, main, projects) {
+  const videos = projects.filter(project => project.type === 'video')
+  const featured = videos.filter(project => project.featured)
+  const feature = $('<section class="featured-works"><h2>精选作品</h2></section>')
+  const featuredGrid = $('<div class="portfolio-grid"></div>')
+  for (const project of featured) featuredGrid.append(workCard($, project, true).removeAttr('data-category'))
+  feature.append(featured.length ? featuredGrid : '<p class="portfolio-muted">精选作品素材待补充。</p>')
+  const grid = $('<div class="portfolio-grid"></div>')
+  for (const project of videos) grid.append(workCard($, project, true))
+  main.append(feature, filters($, videoCategories), grid, '<p data-empty role="status">此分类暂无已发布作品。</p>')
+  $('body').append('<dialog class="portfolio-dialog" data-player aria-labelledby="player-title"><button class="dialog-close" type="button" data-close aria-label="关闭播放器">×</button><h2 id="player-title"></h2><p data-kind></p><div class="player-frame" data-media></div><p data-summary></p><a class="portfolio-button" data-full-detail>进入完整详情</a></dialog>')
+}
+
+function renderDetail($, main, project) {
+  main.prepend(link($, '返回' + (project.type === 'video' ? '作品集' : '创意项目'), project.type === 'video' ? '/video/' : '/creative/'))
+  main.append(text($, '<p class="portfolio-meta"></p>', project.category))
+  if (project.video) {
+    main.append($('<video class="detail-media" controls playsinline preload="none" data-work-video></video>')
+      .attr({ src: project.video, poster: project.cover, 'aria-label': project.title }),
+    '<p class="portfolio-muted" data-video-error hidden>视频暂时无法播放，请稍后重试。</p>')
+  } else if (project.cover) {
+    main.append(image($, project.cover, project.title).removeAttr('loading').addClass('detail-media'))
+    if (project.type === 'video') main.append('<p class="portfolio-muted">成片待补充。</p>')
+  }
+  const modules = [
+    ['项目背景', project.background], ['创意构思', project.concept],
+    ['视觉定位', project.visualDirection || project.approach], ['分镜脚本', project.storyboard],
+    ['AI 制作流程', project.workflow], ['最终成果', project.outcome], ['创作工具', project.tools],
+  ]
+  for (const [title, value] of modules) if (value?.length) main.append(section($, title, value))
+  const assets = [
+    ...(project.assets ?? []),
+    ...(project.gallery ?? []).map(src => ({ src, name: project.title })),
+  ]
+  const groups = new Map()
+  for (const asset of assets) {
+    const category = asset.category || '项目图集'
+    if (!groups.has(category)) groups.set(category, [])
+    groups.get(category).push(asset)
+  }
+  for (const [category, items] of groups) {
+    const gallery = $('<div class="portfolio-grid"></div>')
+    for (const asset of items) gallery.append(assetCard($, asset, project))
+    main.append($('<section class="detail-assets"></section>').append(text($, '<h2></h2>', category), gallery))
+  }
+  if (assets.length) lightbox($)
+}
+
+export function renderPortfolio($, key, title, projects, profile, contact, project) {
+  const main = $('<main class="portfolio-main"></main>').append(text($, '<h1></h1>', title))
+  $('main').replaceWith(main)
+  if (project) return renderDetail($, main, project)
+  if (key === 'video') return renderWork($, main, projects)
+  if (key === 'design') {
+    const grid = $('<div class="portfolio-grid"></div>')
+    for (const item of projects) {
+      for (const asset of item.assets ?? []) grid.append(assetCard($, asset, item))
     }
-    if (!isFeatured) grid.append(card)
-  })
-  if (!entries.length) featured.remove()
-  const empty = $('<p class="archive-empty max-w-7xl mx-auto px-gutter" role="status">此分类暂无作品。</p>')
-  if (entries.length) empty.attr('hidden', '')
-  grid.closest('section').after(empty)
-  $('body').append('<dialog class="player-dialog" aria-labelledby="player-title"><button type="button" data-close-player aria-label="关闭播放器">×</button><h2 id="player-title"></h2><div data-player-content></div></dialog>')
-}
-
-export function renderDetail($, project, projects) {
-  const sections = $('main section')
-  const archive = '/' + project.type + '/'
-  sections.eq(0).find('a').first().attr('href', archive)
-  sections.eq(0).find('a').parent().children().not('a').remove()
-  sections.eq(1).find('h1').text(project.title)
-  sections.eq(1).find('p').first().text(project.category + (project.placeholder ? ' · ' + note : ''))
-  sections.eq(1).find('span').filter((_, item) => /APPROVED|SPEC-084|OCT 2025/.test($(item).text())).parent().remove()
-  const cover = sections.eq(2).empty()
-  const frame = $('<div class="detail-frame"></div>')
-  if (project.type === 'video' && project.video) {
-    frame.append($('<video controls playsinline preload="metadata"></video>').attr({ src: project.video, poster: project.cover, 'aria-label': project.title }))
-  } else {
-    frame.append(image($, project.cover, project.title))
-    if (project.type === 'video') frame.append('<p class="media-note">视频文件待补充</p>')
+    main.append(filters($, assetCategories), grid, '<p data-empty role="status">此分类暂无已发布资产。</p>')
+    lightbox($)
+    return
   }
-  cover.append(frame)
-
-  const narrative = sections.eq(3).find('h2')
-  const text = value => value || '待补充'
-  narrative.eq(0).text('项目背景').siblings('p').first().text(text(project.background))
-  narrative.eq(1).text('创意概念').siblings('p').first().text(text(project.concept))
-  narrative.each((_, heading) => $(heading).siblings('p').nextAll('div').remove())
-  for (const [index, label, value] of [[3, '设计思路', project.approach], [4, 'AI 制作流程', project.workflow], [4, '使用工具', project.tools]]) {
-    if (index === 4 && label === 'AI 制作流程') sections.eq(4).empty()
-    sections.eq(index).append($('<div class="content-card"></div>').append($('<h2></h2>').text(label), $('<p></p>').text(text(value))))
+  if (key === 'creative') {
+    const grid = $('<div class="portfolio-grid"></div>')
+    for (const item of projects.filter(item => item.creative || item.type === 'design')) grid.append(workCard($, item, false))
+    main.append(grid.children().length ? grid : '<p class="portfolio-muted">项目案例素材待补充。</p>')
+    return
   }
-  sections.eq(5).empty().append('<h2 class="font-headline-lg text-headline-lg font-black">最终作品</h2>')
-  const gallery = $('<div class="detail-gallery"></div>')
-  for (const asset of project.gallery ?? [project.cover]) gallery.append(image($, asset, project.title).attr('loading', 'lazy'))
-  sections.eq(5).append(gallery)
-
-  const siblings = projects.filter(item => item.type === project.type)
-  const index = siblings.indexOf(project)
-  sections.eq(6).find('a').each((i, element) => {
-    const sibling = siblings[index + (i === 0 ? -1 : 1)]
-    if (!sibling) $(element).remove()
-    else $(element).attr('href', projectPath(sibling)).text((i ? '下一个项目 · ' : '上一个项目 · ') + sibling.title)
-  })
-  sections.eq(6).append($('<a class="detail-back"></a>').attr('href', archive).text('返回作品列表'))
+  const grid = $('<div class="portfolio-grid info-grid"></div>')
+  main.append(grid)
+  if (key === 'contact') {
+    const email = section($, '联系邮箱', contact.email ? '' : '邮箱待补充')
+    if (contact.email) email.find('p').replaceWith(link($, contact.email, 'mailto:' + contact.email))
+    const phone = section($, '手机号码', contact.phone ? '' : '号码待补充')
+    if (contact.phone) phone.find('p').replaceWith(link($, contact.phone, 'tel:' + contact.phone))
+    const wechat = section($, '微信二维码', contact.qrImage ? '' : '二维码待补充')
+    if (contact.qrImage) wechat.find('p').replaceWith(image($, contact.qrImage, '刘帅的微信二维码').addClass('contact-qr'))
+    const douyin = section($, '抖音作品主页', contact.douyin ? '' : '主页待补充')
+    if (contact.douyin) douyin.find('p').replaceWith(link($, '访问抖音作品主页', contact.douyin))
+    grid.append(wechat, email, phone, douyin)
+    return
+  }
+  main.find('h1').after(text($, '<p class="profile-lead"></p>', profile.name + ' · ' + profile.role))
+  if (key === 'about' || key === 'resume') {
+    if (contact.resume) grid.before(link($, '下载 PDF 简历', contact.resume).attr('download', ''))
+    else grid.before('<p class="portfolio-muted">PDF 简历待补充。</p>')
+  }
+  const sections = [
+    ['个人信息', [profile.name, profile.role, profile.location === '待补充' ? '' : profile.location].filter(Boolean)],
+    ['个人简介', profile.intro], ['求职方向', profile.careerGoal], ['工作经历', profile.experience],
+    ['项目经历', profile.projectExperience], ['专业能力', profile.skills], ['AI 工具', profile.aiTools],
+  ]
+  if (key === 'about') sections.splice(2, 0, ['创作理念', profile.philosophy])
+  if (key === 'about' || key === 'resume') sections.splice(3, 0, ['个人优势', profile.strengths], ['教育背景', profile.education])
+  for (const [heading, value] of sections) grid.append(section($, heading, value))
 }

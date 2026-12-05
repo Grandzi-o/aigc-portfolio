@@ -5,9 +5,23 @@
   "qrImage": "",
   "resume": "",
   "social": [
-    { "label": "小红书", "url": "" },
-    { "label": "哔哩哔哩", "url": "" },
-    { "label": "站酷", "url": "" },
-    { "label": "微信视频号", "url": "" }
-  ]
+    {
+      "label": "小红书",
+      "url": ""
+    },
+    {
+      "label": "哔哩哔哩",
+      "url": ""
+    },
+    {
+      "label": "站酷",
+      "url": ""
+    },
+    {
+      "label": "微信视频号",
+      "url": ""
+    }
+  ],
+  "phone": "",
+  "douyin": ""
 }
