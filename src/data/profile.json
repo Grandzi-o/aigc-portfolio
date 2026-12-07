@@ -6,8 +6,11 @@
   "location": "待补充",
   "intro": "用 AI 探索视觉表达与动态叙事。",
   "careerGoal": "AIGC 内容制作创意师岗位",
-  "portrait": "",
-  "experience": [],
+  "portrait": "/media/liu-shuai-sticker.png",
+  "experience": [
+    "北京峰光国际影视传媒有限公司 · AIGC 综合创意制作师 · 2024.03 - 2026.12",
+    "北京星轨无限科技有限公司 · 创意设计师 · 2021.12 - 2024.02"
+  ],
   "projectExperience": [],
   "skills": [],
   "aiTools": [
@@ -24,5 +27,31 @@
   "introPoster": "",
   "philosophy": "",
   "strengths": [],
-  "education": []
+  "education": [],
+  "workExperience": [
+    {
+      "company": "北京峰光国际影视传媒有限公司",
+      "role": "AIGC 综合创意制作师",
+      "period": "2024.03 - 2026.12",
+      "responsibilities": [
+        "负责品牌与产品的 AIGC 创意内容生产",
+        "制作海报、KV、宣传视频及社媒内容",
+        "探索并搭建 AI 工作流，提升效率与视觉质量",
+        "沉淀可复用的生成流程与素材库",
+        "参与营销项目提案、视觉制作与落地执行"
+      ]
+    },
+    {
+      "company": "北京星轨无限科技有限公司",
+      "role": "创意设计师",
+      "period": "2021.12 - 2024.02",
+      "responsibilities": [
+        "负责广告及品牌项目的视觉设计与创意制作",
+        "推动 AIGC 在创意设计与视频制作中的应用",
+        "使用 AI 工具完成概念图、分镜到成片制作",
+        "持续提升内容制作效率与视觉表现力",
+        "协同策划、拍摄及后期团队，保障项目交付"
+      ]
+    }
+  ]
 }

@@ -11,11 +11,12 @@ const categories = [
   ['creative', 'AI影游 / 创意视频'],
 ] as const
 type Picture = { src: string; alt: string; region?: string }
+type ProductionSection = { title: string; document?: string; images?: Picture[] }
 type Work = {
   id: string; title: string; category: string; summary: string
-  cover?: string; video?: string; tools?: string[]; duration?: string; creative?: string; images?: Picture[]
+  cover?: string; video?: string; tools?: string[]; duration?: string; creative?: string; images?: Picture[]; production?: ProductionSection[]
 }
-type CaseSection = { title: string; text?: string; script?: string[]; images?: Picture[]; video?: string }
+type CaseSection = { title: string; text?: string; script?: string[]; document?: string; images?: Picture[]; video?: string }
 type Case = { workId: string; sections: CaseSection[] }
 const works: Work[] = portfolio.works
 const cases: Case[] = portfolio.cases
@@ -78,6 +79,30 @@ function ImageDialog({ image, onClose }: { image: Picture; onClose: () => void }
   </Dialog>
 }
 
+function ProductionDetails({ sections, onSelect }: {
+  sections: ProductionSection[]
+  onSelect: (image: Picture) => void
+}) {
+  return (
+    <details className="production-details">
+      <summary>制作详情</summary>
+      <div className="production-sections">
+        {sections.map(section => section.document ? (
+          <details key={section.title} className="production-document">
+            <summary>{section.title}</summary>
+            <div className="production-text">{section.document}</div>
+          </details>
+        ) : (
+          <section key={section.title}>
+            <h3>{section.title}</h3>
+            {section.images && <Gallery images={section.images} onSelect={onSelect} />}
+          </section>
+        ))}
+      </div>
+    </details>
+  )
+}
+
 export function WorksPage() {
   const [category, setCategory] = useState('')
   const [selected, setSelected] = useState<Work>()
@@ -112,6 +137,7 @@ export function WorksPage() {
       {selected.duration && <p>视频时长　{selected.duration}</p>}
       {selected.creative && <p>{selected.creative}</p>}
       {!!selected.images?.length && <Gallery images={selected.images} onSelect={setImage} />}
+      {!!selected.production?.length && <ProductionDetails sections={selected.production} onSelect={setImage} />}
     </Dialog>}
     {image && <ImageDialog image={image} onClose={() => setImage(undefined)} />}
   </>
@@ -135,6 +161,10 @@ export function CasesPage() {
           {item.sections.map(section => <section key={section.title}>
             <h3>{section.title}</h3>
             {section.text && <p>{section.text}</p>}
+            {section.document && <details className="production-document">
+              <summary>阅读{section.title}</summary>
+              <div className="production-text">{section.document}</div>
+            </details>}
             {section.script && <details className="case-script">
               <summary>阅读完整剧本</summary>
               <div>{section.script.map((line, index) => <p key={index}>{line}</p>)}</div>
@@ -170,11 +200,30 @@ export function AboutPage() {
     </PageIntro>
     <div className="about-grid">
       <section className="panel profile-copy">
-        <h2>个人简介</h2>
-        <p className="meta">刘帅 · AIGC 内容制作创意师</p>
-        <p>专注于 AI 视频内容创作与视觉表达，具备从创意策划、剧本分析、分镜设计、人物与场景资产制作，到 AI 视频生成及后期剪辑的内容制作能力。</p>
-        <p>善于将创意想法转化为可执行的视觉方案，关注画面表现、角色一致性、镜头语言和最终成片质量。</p>
+        <div>
+          <h2>个人简介</h2>
+          <p className="meta">刘帅 · AIGC 内容制作创意师</p>
+          <p>专注于 AI 视频内容创作与视觉表达，具备从创意策划、剧本分析、分镜设计、人物与场景资产制作，到 AI 视频生成及后期剪辑的内容制作能力。</p>
+          <p>善于将创意想法转化为可执行的视觉方案，关注画面表现、角色一致性、镜头语言和最终成片质量。</p>
+        </div>
+        {profile.portrait && <img className="profile-portrait" src={media(profile.portrait)} alt="刘帅的白边贴纸肖像" />}
       </section>
+      {profile.workExperience.length > 0 && <section className="panel experience-card">
+        <h2>工作经历</h2>
+        <ul className="experience-list">
+          {profile.workExperience.map(({ company, role, period, responsibilities }) => (
+            <li key={company}>
+              <div className="experience-heading">
+                <h3>{company}<span className="experience-role">{role}</span></h3>
+                <span className="experience-period">{period}</span>
+              </div>
+              <ul className="experience-responsibilities">
+                {responsibilities.map(item => <li key={item}>{item}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>}
       <section className="panel"><h2>专业能力</h2><ul className="tags">{skills.map(skill => <li key={skill}>{skill}</li>)}</ul></section>
       <section className="panel"><h2>工具能力</h2>
         {tools.length ? <ul className="tags tool-tags">{tools.map(tool => {
@@ -220,14 +269,3 @@ export function ContactPage() {
     {image && <ImageDialog image={image} onClose={() => setImage(undefined)} />}
   </>
 }
-
-
-
-
-
-
-
-
-
-
-
