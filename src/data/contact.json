@@ -2,8 +2,8 @@
   "email": "15201059523@163.com",
   "backupEmail": "",
   "wechat": "",
-  "qrImage": "/media/contact-codes.png",
-  "qrRegion": "wechat",
+  "qrImage": "/media/wechat-qr-v2.png",
+  "qrRegion": "",
   "douyinQrImage": "/media/contact-codes.png",
   "douyinQrRegion": "douyin",
   "resume": "/media/刘帅作品集.pdf",
@@ -28,6 +28,3 @@
   "phone": "15201059523",
   "douyin": ""
 }
-
-
-
