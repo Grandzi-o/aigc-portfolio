@@ -208,22 +208,14 @@ function CopyContact({ value, label, href }: { value: string; label: string; hre
 export function ContactPage() {
   const [image, setImage] = useState<Picture>()
   const qr = { src: contact.qrImage, alt: '刘帅微信二维码', region: contact.qrRegion }
-  const douyinQr = { src: contact.douyinQrImage, alt: '刘帅抖音主页码', region: contact.douyinQrRegion }
   return <>
     <PageIntro title="期待与你合作" subtitle="如果你对我的作品感兴趣，欢迎与我联系。" />
-    <dl className="contact-grid">
-      {contact.phone && <div className="panel"><dt>联系电话</dt><dd><CopyContact value={contact.phone} label="手机号" href={'tel:' + contact.phone} /></dd></div>}
-      <div className="panel"><dt>电子邮箱</dt><dd>{contact.email ? <CopyContact value={contact.email} label="邮箱" href={'mailto:' + contact.email} /> : '邮箱待提供'}</dd></div>
-      <div className="panel"><dt>微信</dt><dd>{qr.src
-        ? <button className="qr" type="button" onClick={() => setImage(qr)} aria-label="放大微信二维码"><ContactCode image={qr} /></button>
-        : '二维码待提供'}</dd></div>
-      <div className="panel"><dt>抖音</dt><dd>
-        {douyinQr.src && <button className="qr" type="button" onClick={() => setImage(douyinQr)} aria-label="放大抖音主页码"><ContactCode image={douyinQr} /></button>}
-        {contact.douyin && <a href={contact.douyin} target="_blank" rel="noreferrer">访问抖音主页</a>}
-        {!douyinQr.src && !contact.douyin && '主页资料待提供'}
-      </dd></div>
-      <div className="panel"><dt>个人简历</dt><dd>{contact.resume
-        ? <a href={media(contact.resume)} download>下载作品集（PDF）</a> : 'PDF 简历待上传'}</dd></div>
+    <dl className="contact-card panel">
+      {contact.phone && <div><dt>联系电话</dt><dd><CopyContact value={contact.phone} label="手机号" href={'tel:' + contact.phone} /></dd></div>}
+      {contact.email && <div><dt>电子邮箱</dt><dd><CopyContact value={contact.email} label="邮箱" href={'mailto:' + contact.email} /></dd></div>}
+      {qr.src && <div><dt>微信</dt><dd>
+        <button className="qr" type="button" onClick={() => setImage(qr)} aria-label="放大微信二维码"><ContactCode image={qr} /></button>
+      </dd></div>}
     </dl>
     {image && <ImageDialog image={image} onClose={() => setImage(undefined)} />}
   </>

@@ -65,17 +65,17 @@ a, button { transition: color 160ms ease, background-color 160ms ease, border-co
 .filters button, .tags li { border-radius: 8px; border: 1px solid hsl(var(--border)); padding: 8px 12px; font-size: 14px; }
 .filters button[aria-pressed="true"] { background: var(--lime); color: var(--base); border-color: var(--lime); }
 .filters button:not([aria-pressed="true"]):hover { border-color: var(--lime); }
-.work-grid, .about-grid, .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.work-grid, .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .work-card { text-align: left; overflow: hidden; }
 .work-card:hover { border-color: var(--lime); }
 .work-cover { position: relative; aspect-ratio: 16/9; background: var(--raised); display: grid; place-items: center; }
 .work-cover img, .case-cover img, .gallery img { width: 100%; height: 100%; object-fit: cover; }
 .play-mark { position: absolute; right: 14px; bottom: 14px; border-radius: 50%; padding: 12px; background: #090a0de6; color: #fff; }
-.card-copy, .case-copy, .about-grid > section, .contact-grid > div, .empty { padding: clamp(18px, 3vw, 32px); }
-h2, .contact-grid dt { font-size: 23px; font-weight: 650; }
+.card-copy, .case-copy, .about-grid > section, .empty { padding: clamp(18px, 3vw, 32px); }
+h2 { font-size: 23px; font-weight: 650; }
 .card-copy h2 { margin: 5px 0; }
 .meta, .panel .meta { font-size: 13px; color: var(--lime); }
-.small, .panel .small, .empty, .contact-grid dd { color: var(--quiet); font-size: 14px; }
+.small, .panel .small, .empty { color: var(--quiet); font-size: 14px; }
 .case-list { display: grid; gap: 32px; }
 .case-cover { width: 100%; aspect-ratio: 2.2; display: block; overflow: hidden; border-radius: 13px 13px 0 0; }
 .case-cover, .gallery button, .qr { cursor: zoom-in; }
@@ -84,11 +84,15 @@ h2, .contact-grid dt { font-size: 23px; font-weight: 650; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .gallery button { aspect-ratio: 16/10; border-radius: 8px; overflow: hidden; }
 .film { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 8px; }
-.about-grid h2, .contact-grid dt { margin-bottom: 12px; }
+.about-grid h2 { margin-bottom: 12px; }
 .profile-copy p + p { margin-top: 12px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags li { background: var(--raised); }
-.contact-grid a { color: var(--lime); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.contact-card { max-width: 640px; padding: clamp(18px, 3vw, 32px); }
+.contact-card > div + div { margin-top: 18px; padding-top: 18px; border-top: 1px solid hsl(var(--border)); }
+.contact-card dt { margin-bottom: 8px; font-weight: 650; }
+.contact-card dd { color: var(--quiet); font-size: 14px; }
+.contact-card a { color: var(--lime); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
 .qr img { width: 160px; height: auto; }
 .dialog { position: fixed; inset: 0; margin: auto; padding: 0; width: min(920px, calc(100% - 32px)); max-height: 90dvh; color: #fff; background: var(--card); border: 1px solid hsl(var(--border)); border-radius: 14px; overscroll-behavior: contain; }
 .dialog::backdrop { background: #000c; }
@@ -105,7 +109,7 @@ h2, .contact-grid dt { font-size: 23px; font-weight: 650; }
   .mobile-nav:not([hidden]) { display: grid; gap: 4px; margin: 0 16px; padding: 12px; border-radius: 12px; border: 1px solid hsl(var(--border)); background: var(--card); }
   .mobile-nav a { padding: 9px; }
   .page { padding-top: 100px; }
-  .work-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .work-grid, .about-grid { grid-template-columns: 1fr; }
   .hero-actions .pill { font-size: 14px; }
 }
 
