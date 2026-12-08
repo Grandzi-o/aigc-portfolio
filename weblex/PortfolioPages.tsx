@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
-import { AppWindow, Image, Play, X } from 'lucide-react'
+import { AppWindow, ChevronLeft, ChevronRight, Image, Play, X } from 'lucide-react'
 import portfolio from '../src/data/portfolio.json'
 import brands from '../src/data/brands.json'
 import contact from '../src/data/contact.json'
@@ -11,7 +11,9 @@ const categories = [
   ['ad', 'AI商业广告'],
   ['creative', 'AI影游 / 创意视频'],
 ] as const
-type Picture = { src: string; alt: string; region?: string }
+type Picture = { src: string; alt: string }
+type BrandPicture = { src: string; width: number; height: number; trimTop?: number; trimBottom?: number }
+type Brand = { id: string; title: string; images: BrandPicture[] }
 type ProductionSection = { title: string; document?: string; images?: Picture[] }
 type Work = {
   id: string; title: string; category: string; summary: string
@@ -26,7 +28,11 @@ function PageIntro({ title, subtitle, children }: React.PropsWithChildren<{ titl
   return <header className="page-intro"><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}{children}</header>
 }
 
-function Dialog({ title, children, onClose }: React.PropsWithChildren<{ title: string; onClose: () => void }>) {
+function Dialog({ title, children, onClose, onKeyDown }: React.PropsWithChildren<{
+  title: string
+  onClose: () => void
+  onKeyDown?: React.KeyboardEventHandler<HTMLDialogElement>
+}>) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   useEffect(() => {
@@ -42,7 +48,7 @@ function Dialog({ title, children, onClose }: React.PropsWithChildren<{ title: s
     }
   }, [])
   return (
-    <dialog ref={ref} className="dialog" aria-labelledby={titleId}
+    <dialog ref={ref} className="dialog" aria-labelledby={titleId} onKeyDown={onKeyDown}
       onCancel={event => { event.preventDefault(); onClose() }}
       onClick={event => { if (event.target === event.currentTarget) onClose() }}>
       <div className="dialog-body">
@@ -60,34 +66,64 @@ function Video({ src, cover, label }: { src: string; cover?: string; label: stri
     poster={cover ? media(cover) : undefined} src={media(src)} />
 }
 
+type SelectPicture = (image: Picture, index: number, images: Picture[]) => void
+
 function Gallery({ images, onSelect, assetType }: {
   images: Picture[]
-  onSelect: (image: Picture) => void
+  onSelect: SelectPicture
   assetType?: string
 }) {
-  return <div className="gallery" data-asset-type={assetType}>{images.map(image => (
-    <button key={image.src} type="button" onClick={() => onSelect(image)} aria-label={'放大查看：' + image.alt}>
+  return <div className="gallery" data-asset-type={assetType}>{images.map((image, index) => (
+    <button key={image.src} type="button" onClick={() => onSelect(image, index, images)} aria-label={'放大查看：' + image.alt}>
       <img loading="lazy" src={media(image.src)} alt={image.alt} />
     </button>
   ))}</div>
 }
 
-function ContactCode({ image }: { image: Picture }) {
-  return <span className={image.region ? 'code-frame code-' + image.region : 'code-image'}>
-    <img src={media(image.src)} alt={image.alt} />
-  </span>
-}
-
 function ImageDialog({ image, onClose }: { image: Picture; onClose: () => void }) {
   return <Dialog title={image.alt} onClose={onClose}>
-    {image.region ? <div className="code-preview"><ContactCode image={image} /></div> : <img className="full-image" src={media(image.src)} alt={image.alt} />}
+    <img className="full-image" src={media(image.src)} alt={image.alt} />
+  </Dialog>
+}
+
+function AssetDialog({ images, initialIndex, onClose }: { images: Picture[]; initialIndex: number; onClose: () => void }) {
+  const [index, setIndex] = useState(initialIndex)
+  const image = images[index]
+  const hasMultiple = images.length > 1
+
+  function move(offset: number) {
+    setIndex(current => (current + offset + images.length) % images.length)
+  }
+
+  return <Dialog title={image.alt} onClose={onClose} onKeyDown={event => {
+    if (!hasMultiple || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
+    event.preventDefault()
+    move(event.key === 'ArrowLeft' ? -1 : 1)
+  }}>
+    <div className={hasMultiple ? 'asset-stage asset-stage-nav' : 'asset-stage'}>
+      {hasMultiple && <button type="button" onClick={() => move(-1)} aria-label="上一张"><ChevronLeft aria-hidden="true" /></button>}
+      <img className="full-image" src={media(image.src)} alt={image.alt} />
+      {hasMultiple && <button type="button" onClick={() => move(1)} aria-label="下一张"><ChevronRight aria-hidden="true" /></button>}
+    </div>
+    {hasMultiple && <p className="asset-counter" aria-live="polite">{index + 1} / {images.length}</p>}
   </Dialog>
 }
 
 function ProductionDetails({ sections, onSelect }: {
   sections: ProductionSection[]
-  onSelect: (image: Picture) => void
+  onSelect: SelectPicture
 }) {
+  const assetTypes = ['人物资产', '场景资产', '道具资产']
+  const assetImages = assetTypes.flatMap(title => sections.flatMap(section =>
+    section.title === title && !section.document ? section.images ?? [] : []
+  ))
+
+  function openImage(image: Picture, index: number, images: Picture[]) {
+    const assetIndex = assetImages.indexOf(image)
+    if (assetIndex < 0) onSelect(image, index, images)
+    else onSelect(image, assetIndex, assetImages)
+  }
+
   return (
     <details className="production-details">
       <summary>制作详情</summary>
@@ -100,7 +136,7 @@ function ProductionDetails({ sections, onSelect }: {
         ) : (
           <section key={section.title}>
             <h3>{section.title}</h3>
-            {section.images && <Gallery images={section.images} onSelect={onSelect} assetType={section.title} />}
+            {section.images && <Gallery images={section.images} onSelect={openImage} assetType={section.title} />}
           </section>
         ))}
       </div>
@@ -111,7 +147,8 @@ function ProductionDetails({ sections, onSelect }: {
 export function WorksPage() {
   const [category, setCategory] = useState('')
   const [selected, setSelected] = useState<Work>()
-  const [image, setImage] = useState<Picture>()
+  const [asset, setAsset] = useState<{ images: Picture[]; initialIndex: number }>()
+  const openAsset: SelectPicture = (_image, initialIndex, images) => setAsset({ images, initialIndex })
   const filtered = works.filter(work => !category || work.category === category)
   return <>
     <PageIntro title="我的作品" subtitle="从创意构思到视觉实现，探索 AI 内容创作的更多可能。" />
@@ -120,7 +157,7 @@ export function WorksPage() {
         aria-pressed={key === category} onClick={() => setCategory(key)}>{label}</button>)}
     </div>
     <div aria-live="polite">
-      {filtered.length ? <div className="work-grid">{filtered.map(work => (
+      {filtered.length ? <div className="work-grid video-work-grid">{filtered.map(work => (
         <button className="work-card panel" type="button" key={work.id} onClick={() => setSelected(work)}>
           <div className="work-cover">
             {work.cover ? <img src={media(work.cover)} style={work.coverPosition ? { objectPosition: work.coverPosition } : undefined} alt="" loading="lazy" /> : <Image aria-hidden="true" />}
@@ -134,22 +171,22 @@ export function WorksPage() {
         </button>
       ))}</div> : <p className="empty panel">这个分类的作品资料待补充。</p>}
     </div>
-    {selected && <Dialog title={selected.title} onClose={() => { setSelected(undefined); setImage(undefined) }}>
+    {selected && <Dialog title={selected.title} onClose={() => { setSelected(undefined); setAsset(undefined) }}>
       {selected.video ? <Video src={selected.video} cover={selected.cover} label={selected.title} /> :
         selected.cover && <img className="full-image" src={media(selected.cover)} alt={selected.title} />}
       <p>{selected.summary}</p>
       {!!selected.tools?.length && <p>制作工具　{selected.tools.join(' · ')}</p>}
       {selected.duration && <p>视频时长　{selected.duration}</p>}
       {selected.creative && <p>{selected.creative}</p>}
-      {!!selected.images?.length && <Gallery images={selected.images} onSelect={setImage} />}
-      {!!selected.production?.length && <ProductionDetails sections={selected.production} onSelect={setImage} />}
+      {!!selected.images?.length && <Gallery images={selected.images} onSelect={openAsset} />}
+      {!!selected.production?.length && <ProductionDetails sections={selected.production} onSelect={openAsset} />}
     </Dialog>}
-    {image && <ImageDialog image={image} onClose={() => setImage(undefined)} />}
+    {asset && <AssetDialog {...asset} onClose={() => setAsset(undefined)} />}
   </>
 }
 
 export function CasesPage() {
-  const [selected, setSelected] = useState<(typeof brands)[number]>()
+  const [selected, setSelected] = useState<Brand>()
   return <>
     <PageIntro title="品牌设计" />
     <div className="work-grid">
@@ -165,8 +202,14 @@ export function CasesPage() {
     {selected && <Dialog title={selected.title} onClose={() => setSelected(undefined)}>
       <div className="brand-gallery">
         {selected.images.map((image, index) => (
-          <img key={image.src} src={media(image.src)} width={image.width} height={image.height}
-            alt={selected.title + ' · 图片 ' + (index + 1)} loading={index === 0 ? 'eager' : 'lazy'} />
+          <div className="brand-image" key={image.src}>
+            <img src={media(image.src)} width={image.width} height={image.height}
+              style={{
+                marginTop: image.trimTop ? `-${100 * image.trimTop / image.width}%` : undefined,
+                marginBottom: image.trimBottom ? `-${100 * image.trimBottom / image.width}%` : undefined,
+              }}
+              alt={selected.title + ' · 图片 ' + (index + 1)} loading={index === 0 ? 'eager' : 'lazy'} />
+          </div>
         ))}
       </div>
     </Dialog>}
@@ -283,20 +326,11 @@ function CopyContact({ value, label, href }: { value: string; label: string; hre
 }
 
 export function ContactPage() {
-  const [image, setImage] = useState<Picture>()
-  const qr = { src: contact.qrImage, alt: '刘帅微信二维码', region: contact.qrRegion }
   return <>
-    <PageIntro title="期待与你合作" subtitle="如果你对我的作品感兴趣，欢迎与我联系。" />
-    <div className="contact-card panel">
-      {(contact.phone || contact.email) && <dl className="contact-details">
+    <PageIntro title="等待您的联系" subtitle="如果你对我的作品感兴趣，欢迎与我联系。" />
+    {(contact.phone || contact.email) && <dl className="contact-card panel">
         {contact.phone && <div><dt>联系电话</dt><dd><CopyContact value={contact.phone} label="手机号" href={'tel:' + contact.phone} /></dd></div>}
         {contact.email && <div><dt>电子邮箱</dt><dd><CopyContact value={contact.email} label="邮箱" href={'mailto:' + contact.email} /></dd></div>}
-      </dl>}
-      {qr.src && <section className="contact-wechat">
-        <h2>微信</h2>
-        <button className="qr" type="button" onClick={() => setImage(qr)} aria-label="放大微信二维码"><ContactCode image={qr} /></button>
-      </section>}
-    </div>
-    {image && <ImageDialog image={image} onClose={() => setImage(undefined)} />}
+    </dl>}
   </>
 }

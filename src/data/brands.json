@@ -36,7 +36,8 @@
       {
         "src": "/media/brands/banshen/7.png",
         "width": 1572,
-        "height": 1049
+        "height": 1049,
+        "trimTop": 2
       },
       {
         "src": "/media/brands/banshen/8.png",
@@ -117,58 +118,70 @@
     ]
   },
   {
-    "id": "love-cocoa",
-    "title": "Love Cocoa",
+    "id": "wild-as-you-say",
+    "title": "说野就野",
     "images": [
       {
-        "src": "/media/brands/love-cocoa/1.png",
-        "width": 1342,
-        "height": 893
-      },
-      {
-        "src": "/media/brands/love-cocoa/2.png",
-        "width": 1335,
+        "src": "/media/brands/wild-as-you-say/1.png",
+        "width": 1575,
         "height": 884
       },
       {
-        "src": "/media/brands/love-cocoa/3.png",
-        "width": 1338,
-        "height": 888
+        "src": "/media/brands/wild-as-you-say/2.png",
+        "width": 1566,
+        "height": 879
       },
       {
-        "src": "/media/brands/love-cocoa/4.png",
-        "width": 1339,
-        "height": 986
+        "src": "/media/brands/wild-as-you-say/3.png",
+        "width": 1570,
+        "height": 879
       },
       {
-        "src": "/media/brands/love-cocoa/5.png",
-        "width": 1345,
-        "height": 1077
+        "src": "/media/brands/wild-as-you-say/4.png",
+        "width": 1571,
+        "height": 883,
+        "trimBottom": 1
       },
       {
-        "src": "/media/brands/love-cocoa/6.png",
-        "width": 1332,
-        "height": 1266
+        "src": "/media/brands/wild-as-you-say/5.png",
+        "width": 1569,
+        "height": 885,
+        "trimBottom": 1
       },
       {
-        "src": "/media/brands/love-cocoa/7.png",
-        "width": 1341,
-        "height": 1071
+        "src": "/media/brands/wild-as-you-say/6.png",
+        "width": 1567,
+        "height": 878
       },
       {
-        "src": "/media/brands/love-cocoa/8.png",
-        "width": 1338,
-        "height": 977
+        "src": "/media/brands/wild-as-you-say/7.png",
+        "width": 1569,
+        "height": 882
       },
       {
-        "src": "/media/brands/love-cocoa/9.png",
-        "width": 1337,
-        "height": 1071
+        "src": "/media/brands/wild-as-you-say/8.png",
+        "width": 1569,
+        "height": 878
       },
       {
-        "src": "/media/brands/love-cocoa/10.png",
-        "width": 1338,
-        "height": 886
+        "src": "/media/brands/wild-as-you-say/9.png",
+        "width": 1570,
+        "height": 885
+      },
+      {
+        "src": "/media/brands/wild-as-you-say/10.png",
+        "width": 1569,
+        "height": 880
+      },
+      {
+        "src": "/media/brands/wild-as-you-say/11.png",
+        "width": 1572,
+        "height": 883
+      },
+      {
+        "src": "/media/brands/wild-as-you-say/12.png",
+        "width": 1569,
+        "height": 881
       }
     ]
   },
@@ -194,7 +207,8 @@
       {
         "src": "/media/brands/outra-coisa/4.png",
         "width": 1569,
-        "height": 1047
+        "height": 1047,
+        "trimTop": 1
       },
       {
         "src": "/media/brands/outra-coisa/5.png",
@@ -224,7 +238,8 @@
       {
         "src": "/media/brands/outra-coisa/10.png",
         "width": 1571,
-        "height": 1049
+        "height": 1049,
+        "trimTop": 1
       }
     ]
   },
@@ -240,12 +255,15 @@
       {
         "src": "/media/brands/connect-and-co/2.png",
         "width": 1574,
-        "height": 1116
+        "height": 1116,
+        "trimTop": 1,
+        "trimBottom": 1
       },
       {
         "src": "/media/brands/connect-and-co/3.png",
         "width": 1575,
-        "height": 1115
+        "height": 1115,
+        "trimBottom": 1
       },
       {
         "src": "/media/brands/connect-and-co/4.png",
@@ -255,7 +273,8 @@
       {
         "src": "/media/brands/connect-and-co/5.png",
         "width": 1575,
-        "height": 915
+        "height": 915,
+        "trimTop": 1
       },
       {
         "src": "/media/brands/connect-and-co/6.png",
