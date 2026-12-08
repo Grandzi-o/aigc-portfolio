@@ -16,10 +16,7 @@ export function Navigation({ page }: { page: Page }) {
       }
     }
     window.addEventListener('keydown', close)
-    const contact = <a className="pill pill-primary nav-cta" href={href('contact')}
-    aria-current={page === 'contact' ? 'page' : undefined} onClick={() => setOpen(false)}>联系我</a>
-
-  return () => window.removeEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
   }, [open])
 
   const links = routes.filter(route => route.path !== 'contact').map(({ path, label }) => (

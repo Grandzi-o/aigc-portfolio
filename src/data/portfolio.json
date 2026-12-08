@@ -6,7 +6,8 @@
       "category": "drama",
       "summary": "第一集 · 中文",
       "video": "/media/short-dramas/drama-zh-1.mp4",
-      "cover": "/media/short-dramas/covers/drama-zh-1.jpg",
+      "cover": "/media/designed-covers/drama-zh-1.png",
+      "coverPosition": "top",
       "production": [
         {
           "title": "剧本",
@@ -87,7 +88,8 @@
       "category": "drama",
       "summary": "第一集 · 中文",
       "video": "/media/short-dramas/drama-zh-2.mp4",
-      "cover": "/media/short-dramas/covers/drama-zh-2.jpg",
+      "cover": "/media/designed-covers/drama-zh-2.png",
+      "coverPosition": "top",
       "production": [
         {
           "title": "剧本",
@@ -172,7 +174,7 @@
       "category": "drama",
       "summary": "第一集 · 日语",
       "video": "/media/short-dramas/drama-ja-1.mp4",
-      "cover": "/media/short-dramas/covers/drama-ja-1.jpg",
+      "cover": "/media/designed-covers/sonohimade-poster.png",
       "production": [
         {
           "title": "剧本",
@@ -269,7 +271,7 @@
       "category": "drama",
       "summary": "第一集 · 日语",
       "video": "/media/short-dramas/drama-ja-2.mp4",
-      "cover": "/media/short-dramas/covers/drama-ja-2.jpg",
+      "cover": "/media/designed-covers/drama-ja-2-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -366,7 +368,7 @@
       "category": "drama",
       "summary": "第一集 · 英语",
       "video": "/media/short-dramas/drama-en-1.mp4",
-      "cover": "/media/short-dramas/covers/drama-en-1.jpg",
+      "cover": "/media/designed-covers/drama-en-1-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -435,7 +437,7 @@
       "category": "drama",
       "summary": "第一集 · 英语",
       "video": "/media/short-dramas/drama-en-2.mp4",
-      "cover": "/media/short-dramas/covers/drama-en-2.jpg",
+      "cover": "/media/designed-covers/drama-en-2-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -503,20 +505,12 @@
       ]
     },
     {
-      "id": "train-robbery",
-      "title": "火车劫案",
-      "category": "drama",
-      "summary": "AI短剧",
-      "video": "/media/short-dramas/train-robbery.mp4",
-      "cover": "/media/cases/train-robbery/火车外景.png"
-    },
-    {
       "id": "ad-tvc-1",
       "title": "智能大屏",
       "category": "ad",
       "summary": "TVC广告",
       "video": "/media/commercial/ad-tvc-1.mp4",
-      "cover": "/media/video-covers/ad-tvc-1.jpg",
+      "cover": "/media/designed-covers/ad-tvc-1-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -585,7 +579,7 @@
       "category": "ad",
       "summary": "TVC广告",
       "video": "/media/commercial/ad-tvc-2.mp4",
-      "cover": "/media/video-covers/ad-tvc-2.jpg",
+      "cover": "/media/designed-covers/ad-tvc-2-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -646,7 +640,7 @@
       "category": "ad",
       "summary": "带货",
       "video": "/media/commercial/ad-product-1.mp4",
-      "cover": "/media/video-covers/ad-product-1.jpg",
+      "cover": "/media/designed-covers/ad-product-1-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -691,7 +685,7 @@
       "category": "ad",
       "summary": "带货",
       "video": "/media/commercial/ad-product-2.mp4",
-      "cover": "/media/video-covers/ad-product-2.jpg",
+      "cover": "/media/designed-covers/ad-product-2-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -744,7 +738,7 @@
       "category": "ad",
       "summary": "带货",
       "video": "/media/commercial/ad-product-3.mp4",
-      "cover": "/media/video-covers/ad-product-3.jpg",
+      "cover": "/media/designed-covers/ad-product-3-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -793,7 +787,7 @@
       "category": "ad",
       "summary": "带货",
       "video": "/media/commercial/ad-product-4.mp4",
-      "cover": "/media/video-covers/ad-product-4.jpg",
+      "cover": "/media/designed-covers/ad-product-4-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -850,7 +844,7 @@
       "category": "ad",
       "summary": "带货",
       "video": "/media/commercial/ad-product-5.mp4",
-      "cover": "/media/video-covers/ad-product-5.jpg",
+      "cover": "/media/designed-covers/ad-product-5-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -903,7 +897,7 @@
       "category": "ad",
       "summary": "带货",
       "video": "/media/commercial/ad-product-6.mp4",
-      "cover": "/media/video-covers/ad-product-6.jpg",
+      "cover": "/media/designed-covers/ad-product-6-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -956,7 +950,7 @@
       "category": "ad",
       "summary": "带货",
       "video": "/media/commercial/ad-product-7.mp4",
-      "cover": "/media/video-covers/ad-product-7.jpg",
+      "cover": "/media/designed-covers/ad-product-7-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -1001,7 +995,7 @@
       "category": "drama",
       "summary": "AI短片",
       "video": "/media/short-dramas/shudao-nan.mp4",
-      "cover": "/media/video-covers/shudao-nan.jpg",
+      "cover": "/media/designed-covers/shudao-nan-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -1062,7 +1056,7 @@
       "category": "drama",
       "summary": "AI短片",
       "video": "/media/short-dramas/long-march-1934.mp4",
-      "cover": "/media/video-covers/long-march-1934.jpg",
+      "cover": "/media/designed-covers/long-march-1934-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -1111,7 +1105,7 @@
       "category": "creative",
       "summary": "AI影游",
       "video": "/media/creative/nation-competition.mp4",
-      "cover": "/media/video-covers/nation-competition.jpg",
+      "cover": "/media/designed-covers/nation-competition-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -1160,7 +1154,7 @@
       "category": "creative",
       "summary": "AI影游",
       "video": "/media/creative/call-me-the-boss.mp4",
-      "cover": "/media/video-covers/call-me-the-boss.jpg",
+      "cover": "/media/designed-covers/call-me-the-boss-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -1217,7 +1211,7 @@
       "category": "creative",
       "summary": "AI影游",
       "video": "/media/creative/endless-winter.mp4",
-      "cover": "/media/video-covers/endless-winter.jpg",
+      "cover": "/media/designed-covers/endless-winter-poster.jpg",
       "production": [
         {
           "title": "剧本",
@@ -1265,148 +1259,5 @@
       ]
     }
   ],
-  "cases": [
-    {
-      "workId": "train-robbery",
-      "sections": [
-        {
-          "title": "项目简介",
-          "text": "《火车劫案》是一部以列车为主要场景的 AI 短剧。以下展示角色、场景和道具素材，以及最终成片。"
-        },
-        {
-          "title": "剧本",
-          "script": [
-            "民国年间",
-            "前面这几节车厢装饰都比后面的精美一些，因为这里的乘客都是条件优渥的，各个都是西装革履、长裙、貂皮，上层社会的人物。",
-            "土匪们也瞅准了这几节车厢，快马加鞭，赶上了火车，他们一个个身手敏捷，用枪托打碎车窗，飞身闯入，见人就抢，胆敢反抗就一枪毙命。",
-            "有个土匪朝着一个千金小姐模样的女孩扑去，被顾德白一枪打死，一时间车上乘客四散而逃，还有人直接跳了车。",
-            "混乱中，顾德白一节车厢一节车厢地往前赶，快到车头时，进入了一节餐车车厢，里面只有一个扎长辫、穿马裤、套长靴的女孩，手持双枪，像个牛仔，护着身后的四个大皮箱。",
-            "顾德白刚要搭话，女孩二话不说开枪就打。",
-            "幸亏顾德白躲闪及时，才躲过一劫，\"自己人！放枪的不要！\"",
-            "女孩以为他是日本人，打得更凶了。",
-            "打着打着，车顶传来异响，有土匪攀上了车顶，紧接着一只飞爪飞进来，正好勾住了一只大皮箱，就要往外来，女孩急忙抽出腿上匕首，割断。",
-            "冷不防又有两只飞爪飞射进来，要勾走另两个皮箱，女孩腾不开手，眼看皮箱就要被勾走，顾德白出手了，对着车顶连开数枪，只听一声惨叫，一个土匪跌落火车。",
-            "女孩也效仿顾德白，对着车顶开枪，赶走了土匪。",
-            "\"你是什么人？\"女孩卸去了对顾德白的敌意。",
-            "\"我还想问你呢！\"顾德白还在生她的气。",
-            "突然，火车一个急停，顾德白没有站稳，跪倒在了女孩面前，行了个大礼。",
-            "\"我叫夏侯琳，阁下免礼，怎么称呼？\"夏侯琳伸手将顾德白拽起。",
-            "\"叫我老白就行，\"顾德白尴尬起身，把头探出车窗，看到火车被逼停了，大批的土匪蜂拥而上，登上了火车，很快，两头车厢处传来了哭喊声、求饶声。",
-            "顾德白看夏侯琳对四肢皮箱很是在乎，问道：\"这箱子里装的什么？\"",
-            "\"文物。\"夏侯琳开始给枪装子弹。",
-            "\"考古的还是盗墓贼？\"",
-            "\"这些是从盗墓贼手里抢来的，要送去上海博物馆。\"夏侯琳回道。",
-            "\"所以，这些土匪其实是冲你来的？想半路截胡？\"顾德白推测道。",
-            "夏侯琳点点头，突然抬手对着顾德白就是一枪，原来一个土匪悄摸摸来到了顾德白身后。",
-            "子弹擦着顾德白的耳朵划过，又破了一个口。",
-            "\"喂！下次开枪前，能不能先说一声！\""
-          ]
-        },
-        {
-          "title": "分镜脚本",
-          "document": "《火车劫案》｜分镜脚本\n\n01  00:00.000—00:02.200  列车外景 · 全景\n画面｜蒸汽机车带着烟驶过原野，交代故事发生在行驶的列车上。\n声音｜车轮、汽笛与风声。\n\n02  00:02.200—00:04.200  豪华车厢 · 轴线全景\n画面｜镜头沿过道望去，暖色灯、深红座椅和乘客衣着交代车厢环境。\n声音｜低声交谈，保持轮轨底声。\n\n03  00:04.200—00:08.167  列车外侧 · 侧面跟拍\n画面｜骑马的人影靠近车身，车窗和地面掠过画面。\n声音｜马蹄声叠入列车声。\n\n04  00:08.167—00:12.800  豪华车厢 · 中全景\n画面｜袭击打断车厢秩序，乘客离席，过道瞬间变得混乱。\n声音｜呼喊和碰撞声。\n\n05  00:12.800—00:14.333  豪华车厢 · 人物中景\n画面｜顾德白出现在门边，视线越过慌乱的乘客。\n声音｜压过一层人声，让主角入场清楚。\n\n06  00:14.333—00:16.567  豪华车厢 · 反应特写\n画面｜千金小姐捂住嘴，惊慌望向过道。\n声音｜短促吸气。\n\n07  00:16.567—00:22.267  相邻车厢 · 背面跟拍\n画面｜顾德白沿狭长过道穿过人群，走向餐车。\n声音｜脚步与连续的轮轨底声。\n\n08  00:22.267—00:24.133  餐车入口 · 中近景\n画面｜顾德白停在木门旁向里看，切到持双枪的夏侯琳。\n声音｜切入餐车内更近的空间声。\n\n09  00:24.133—00:26.800  餐车 · 正反打\n画面｜夏侯琳保持戒备，顾德白从门边抬头，试着说明来意。\n声音｜保留原片对白。\n\n10  00:26.800—00:31.300  餐车 · 面部／视线近景\n画面｜夏侯琳神情紧绷，视线从顾德白移向上方。\n声音｜车顶异响作为注意力转移的提示。\n\n11  00:31.300—00:34.567  餐车 · 皮箱插镜\n画面｜窗边的皮箱和突入画面的绳索交代目标。\n声音｜绳索和箱体的短促碰响。\n\n12  00:34.567—00:38.267  餐车 · 手部特写\n画面｜夏侯琳护住皮箱，绳索松开；切回她抬头的反应。\n声音｜抽去一层音乐，让动作转折清楚。\n\n13  00:38.267—00:41.633  车顶 · 外景与纵深远景\n画面｜切到车顶上的人影和延伸向前的列车顶线，交代餐车上方的威胁。\n声音｜风声与车顶震动。\n\n14  00:41.633—00:44.267  餐车 · 双人全景\n画面｜列车急停，顾德白失去平衡，夏侯琳仍站在桌旁。\n声音｜制动声后留短停顿。\n\n15  00:44.267—00:50.000  餐车 · 双人中景\n画面｜夏侯琳和顾德白相互打量，伸手相扶，气氛由戒备转向交谈。\n声音｜保留称呼与对白中的喜剧停顿。\n\n16  00:50.000—00:55.967  餐车 · 对话近景组\n画面｜顾德白整理衣领，夏侯琳报出名字，两人的表情松下来。\n声音｜原片对白优先。\n\n17  00:55.967—00:59.900  餐车车窗 · 过肩外望\n画面｜顾德白望向窗外，远处人群向列车方向移动。\n声音｜可从窗外带入远处的骚动。\n\n18  00:59.900—01:06.233  餐车皮箱旁 · 双人中景\n画面｜顾德白询问箱中装的东西。夏侯琳说明是要送往上海博物馆的文物。\n声音｜保留信息对白。\n\n19  01:06.233—01:10.067  餐车 · 顾德白近景\n画面｜顾德白意识到来人可能是冲着文物和夏侯琳来的。\n声音｜对白讲完后短停。\n\n20  01:10.067—01:10.567  餐车 · 双人中近景\n画面｜夏侯琳突然抬手，顾德白捂住耳朵侧身。用反应镜头交代危险来自他身后。\n声音｜短促声响后突出顾德白的反应。\n\n21  01:10.567—01:15.140  餐车 · 双人收尾\n画面｜夏侯琳仍看向前方，顾德白抱怨她下次开枪前先说一声。\n声音｜用原片对白结束。"
-        },
-        {
-          "title": "人物资产",
-          "text": "角色设定涵盖顾德白、夏侯琳、千金小姐、土匪头目和土匪喽啰。",
-          "images": [
-            {
-              "src": "/media/cases/train-robbery/顾德白.png",
-              "alt": "顾德白"
-            },
-            {
-              "src": "/media/cases/train-robbery/夏侯琳.png",
-              "alt": "夏侯琳"
-            },
-            {
-              "src": "/media/cases/train-robbery/千金小姐.png",
-              "alt": "千金小姐"
-            },
-            {
-              "src": "/media/cases/train-robbery/土匪头目.png",
-              "alt": "土匪头目"
-            },
-            {
-              "src": "/media/cases/train-robbery/土匪喽啰.png",
-              "alt": "土匪喽啰"
-            }
-          ]
-        },
-        {
-          "title": "场景资产",
-          "text": "场景覆盖列车外景、车顶、餐车和豪华乘客车厢。",
-          "images": [
-            {
-              "src": "/media/cases/train-robbery/火车外景.png",
-              "alt": "火车外景"
-            },
-            {
-              "src": "/media/cases/train-robbery/火车顶部.png",
-              "alt": "火车顶部"
-            },
-            {
-              "src": "/media/cases/train-robbery/火车餐车.png",
-              "alt": "火车餐车"
-            },
-            {
-              "src": "/media/cases/train-robbery/豪华乘客车厢.png",
-              "alt": "豪华乘客车厢"
-            }
-          ]
-        },
-        {
-          "title": "道具资产",
-          "text": "道具包括行李、器物和片中动作场面使用的道具。",
-          "images": [
-            {
-              "src": "/media/cases/train-robbery/大皮箱.png",
-              "alt": "大皮箱"
-            },
-            {
-              "src": "/media/cases/train-robbery/青花瓷瓶.png",
-              "alt": "青花瓷瓶"
-            },
-            {
-              "src": "/media/cases/train-robbery/青铜鼎.png",
-              "alt": "青铜鼎"
-            },
-            {
-              "src": "/media/cases/train-robbery/玉佩.png",
-              "alt": "玉佩"
-            },
-            {
-              "src": "/media/cases/train-robbery/飞爪.png",
-              "alt": "飞爪"
-            },
-            {
-              "src": "/media/cases/train-robbery/匕首.png",
-              "alt": "匕首"
-            },
-            {
-              "src": "/media/cases/train-robbery/步枪.png",
-              "alt": "步枪"
-            },
-            {
-              "src": "/media/cases/train-robbery/自动手枪.png",
-              "alt": "自动手枪"
-            },
-            {
-              "src": "/media/cases/train-robbery/左轮手枪.png",
-              "alt": "左轮手枪"
-            }
-          ]
-        },
-        {
-          "title": "后期剪辑",
-          "text": "剪辑时间线展示了镜头片段、音频波形和字幕轨道。",
-          "images": [
-            {
-              "src": "/media/cases/train-robbery/editing-timeline.png",
-              "alt": "《火车劫案》剪辑时间线截图"
-            }
-          ]
-        }
-      ]
-    }
-  ]
+  "cases": []
 }

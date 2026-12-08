@@ -1,7 +1,7 @@
 export const routes = [
   { path: '', label: '首页' },
-  { path: 'works', label: '作品展示' },
-  { path: 'cases', label: '项目案例' },
+  { path: 'works', label: '视频作品' },
+  { path: 'cases', label: '品牌设计' },
   { path: 'about', label: '关于我' },
   { path: 'contact', label: '联系我' },
 ] as const

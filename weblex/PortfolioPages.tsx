@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
 import { AppWindow, Image, Play, X } from 'lucide-react'
 import portfolio from '../src/data/portfolio.json'
+import brands from '../src/data/brands.json'
 import contact from '../src/data/contact.json'
 import profile from '../src/data/profile.json'
 import { media } from './routes'
@@ -14,7 +15,7 @@ type Picture = { src: string; alt: string; region?: string }
 type ProductionSection = { title: string; document?: string; images?: Picture[] }
 type Work = {
   id: string; title: string; category: string; summary: string
-  cover?: string; video?: string; tools?: string[]; duration?: string; creative?: string; images?: Picture[]; production?: ProductionSection[]
+  cover?: string; coverPosition?: string; video?: string; tools?: string[]; duration?: string; creative?: string; images?: Picture[]; production?: ProductionSection[]
 }
 type CaseSection = { title: string; text?: string; script?: string[]; document?: string; images?: Picture[]; video?: string }
 type Case = { workId: string; sections: CaseSection[] }
@@ -59,8 +60,12 @@ function Video({ src, cover, label }: { src: string; cover?: string; label: stri
     poster={cover ? media(cover) : undefined} src={media(src)} />
 }
 
-function Gallery({ images, onSelect }: { images: Picture[]; onSelect: (image: Picture) => void }) {
-  return <div className="gallery">{images.map(image => (
+function Gallery({ images, onSelect, assetType }: {
+  images: Picture[]
+  onSelect: (image: Picture) => void
+  assetType?: string
+}) {
+  return <div className="gallery" data-asset-type={assetType}>{images.map(image => (
     <button key={image.src} type="button" onClick={() => onSelect(image)} aria-label={'放大查看：' + image.alt}>
       <img loading="lazy" src={media(image.src)} alt={image.alt} />
     </button>
@@ -95,7 +100,7 @@ function ProductionDetails({ sections, onSelect }: {
         ) : (
           <section key={section.title}>
             <h3>{section.title}</h3>
-            {section.images && <Gallery images={section.images} onSelect={onSelect} />}
+            {section.images && <Gallery images={section.images} onSelect={onSelect} assetType={section.title} />}
           </section>
         ))}
       </div>
@@ -118,7 +123,7 @@ export function WorksPage() {
       {filtered.length ? <div className="work-grid">{filtered.map(work => (
         <button className="work-card panel" type="button" key={work.id} onClick={() => setSelected(work)}>
           <div className="work-cover">
-            {work.cover ? <img src={media(work.cover)} alt="" loading="lazy" /> : <Image aria-hidden="true" />}
+            {work.cover ? <img src={media(work.cover)} style={work.coverPosition ? { objectPosition: work.coverPosition } : undefined} alt="" loading="lazy" /> : <Image aria-hidden="true" />}
             {work.video && <span className="play-mark"><Play size={20} aria-hidden="true" /></span>}
           </div>
           <div className="card-copy">
@@ -144,10 +149,34 @@ export function WorksPage() {
 }
 
 export function CasesPage() {
+  const [selected, setSelected] = useState<(typeof brands)[number]>()
+  return <>
+    <PageIntro title="品牌设计" />
+    <div className="work-grid">
+      {brands.map(brand => (
+        <button className="work-card brand-card panel" type="button" key={brand.id} onClick={() => setSelected(brand)}>
+          <div className="work-cover">
+            <img src={media(brand.images[0].src)} alt="" loading="lazy" />
+          </div>
+          <div className="card-copy"><h2>{brand.title}</h2></div>
+        </button>
+      ))}
+    </div>
+    {selected && <Dialog title={selected.title} onClose={() => setSelected(undefined)}>
+      <div className="brand-gallery">
+        {selected.images.map((image, index) => (
+          <img key={image.src} src={media(image.src)} width={image.width} height={image.height}
+            alt={selected.title + ' · 图片 ' + (index + 1)} loading={index === 0 ? 'eager' : 'lazy'} />
+        ))}
+      </div>
+    </Dialog>}
+    {cases.length > 0 && <ProductionCases />}
+  </>
+}
+
+function ProductionCases() {
   const [image, setImage] = useState<Picture>()
   return <>
-    <PageIntro title="项目案例" subtitle="从人物、场景和道具设定到最终成片。" />
-    {!cases.length && <p className="empty panel">项目案例资料待补充。</p>}
     <div className="case-list">{cases.map(item => {
       const work = works.find(entry => entry.id === item.workId)
       if (!work) return null
@@ -199,6 +228,22 @@ export function AboutPage() {
       <p className="about-philosophy">让 AI 成为创意的延伸，让每一个想法都能成为真正的视觉作品。</p>
     </PageIntro>
     <div className="about-grid">
+      {profile.workExperience.length > 0 && <section className="panel experience-card">
+        <div>
+        <h2>工作经历</h2>
+        <ul className="experience-list">
+          {profile.workExperience.map(({ company, role, responsibilities }) => (
+            <li key={company}>
+              <h3>{company}<span className="experience-role">{role}</span></h3>
+              <ul className="experience-responsibilities">
+                {responsibilities.map(item => <li key={item}>{item}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ul>
+        </div>
+        {profile.portrait && <img className="profile-portrait" src={media(profile.portrait)} alt="刘帅的肖像" width={800} height={1000} />}
+      </section>}
       <section className="panel profile-copy">
         <div>
           <h2>个人简介</h2>
@@ -206,24 +251,7 @@ export function AboutPage() {
           <p>专注于 AI 视频内容创作与视觉表达，具备从创意策划、剧本分析、分镜设计、人物与场景资产制作，到 AI 视频生成及后期剪辑的内容制作能力。</p>
           <p>善于将创意想法转化为可执行的视觉方案，关注画面表现、角色一致性、镜头语言和最终成片质量。</p>
         </div>
-        {profile.portrait && <img className="profile-portrait" src={media(profile.portrait)} alt="刘帅的白边贴纸肖像" />}
       </section>
-      {profile.workExperience.length > 0 && <section className="panel experience-card">
-        <h2>工作经历</h2>
-        <ul className="experience-list">
-          {profile.workExperience.map(({ company, role, period, responsibilities }) => (
-            <li key={company}>
-              <div className="experience-heading">
-                <h3>{company}<span className="experience-role">{role}</span></h3>
-                <span className="experience-period">{period}</span>
-              </div>
-              <ul className="experience-responsibilities">
-                {responsibilities.map(item => <li key={item}>{item}</li>)}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      </section>}
       <section className="panel"><h2>专业能力</h2><ul className="tags">{skills.map(skill => <li key={skill}>{skill}</li>)}</ul></section>
       <section className="panel"><h2>工具能力</h2>
         {tools.length ? <ul className="tags tool-tags">{tools.map(tool => {
@@ -259,13 +287,16 @@ export function ContactPage() {
   const qr = { src: contact.qrImage, alt: '刘帅微信二维码', region: contact.qrRegion }
   return <>
     <PageIntro title="期待与你合作" subtitle="如果你对我的作品感兴趣，欢迎与我联系。" />
-    <dl className="contact-card panel">
-      {contact.phone && <div><dt>联系电话</dt><dd><CopyContact value={contact.phone} label="手机号" href={'tel:' + contact.phone} /></dd></div>}
-      {contact.email && <div><dt>电子邮箱</dt><dd><CopyContact value={contact.email} label="邮箱" href={'mailto:' + contact.email} /></dd></div>}
-      {qr.src && <div><dt>微信</dt><dd>
+    <div className="contact-card panel">
+      {(contact.phone || contact.email) && <dl className="contact-details">
+        {contact.phone && <div><dt>联系电话</dt><dd><CopyContact value={contact.phone} label="手机号" href={'tel:' + contact.phone} /></dd></div>}
+        {contact.email && <div><dt>电子邮箱</dt><dd><CopyContact value={contact.email} label="邮箱" href={'mailto:' + contact.email} /></dd></div>}
+      </dl>}
+      {qr.src && <section className="contact-wechat">
+        <h2>微信</h2>
         <button className="qr" type="button" onClick={() => setImage(qr)} aria-label="放大微信二维码"><ContactCode image={qr} /></button>
-      </dd></div>}
-    </dl>
+      </section>}
+    </div>
     {image && <ImageDialog image={image} onClose={() => setImage(undefined)} />}
   </>
 }

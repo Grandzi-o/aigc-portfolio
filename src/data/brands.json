@@ -1,0 +1,368 @@
+[
+  {
+    "id": "banshen",
+    "title": "牛气冲天",
+    "images": [
+      {
+        "src": "/media/brands/banshen/1.png",
+        "width": 1389,
+        "height": 1005
+      },
+      {
+        "src": "/media/brands/banshen/2.png",
+        "width": 1542,
+        "height": 1297
+      },
+      {
+        "src": "/media/brands/banshen/3.png",
+        "width": 1502,
+        "height": 1122
+      },
+      {
+        "src": "/media/brands/banshen/4.png",
+        "width": 1523,
+        "height": 1124
+      },
+      {
+        "src": "/media/brands/banshen/5.png",
+        "width": 1530,
+        "height": 1117
+      },
+      {
+        "src": "/media/brands/banshen/6.png",
+        "width": 1566,
+        "height": 1044
+      },
+      {
+        "src": "/media/brands/banshen/7.png",
+        "width": 1572,
+        "height": 1049
+      },
+      {
+        "src": "/media/brands/banshen/8.png",
+        "width": 1566,
+        "height": 1041
+      },
+      {
+        "src": "/media/brands/banshen/9.png",
+        "width": 1568,
+        "height": 1046
+      },
+      {
+        "src": "/media/brands/banshen/10.png",
+        "width": 1568,
+        "height": 1041
+      }
+    ]
+  },
+  {
+    "id": "jammy",
+    "title": "Jammy",
+    "images": [
+      {
+        "src": "/media/brands/jammy/1.png",
+        "width": 1568,
+        "height": 867
+      },
+      {
+        "src": "/media/brands/jammy/2.png",
+        "width": 1572,
+        "height": 298
+      },
+      {
+        "src": "/media/brands/jammy/3.png",
+        "width": 1578,
+        "height": 1087
+      },
+      {
+        "src": "/media/brands/jammy/4.png",
+        "width": 1574,
+        "height": 872
+      },
+      {
+        "src": "/media/brands/jammy/5.png",
+        "width": 1572,
+        "height": 1086
+      },
+      {
+        "src": "/media/brands/jammy/6.png",
+        "width": 1571,
+        "height": 867
+      },
+      {
+        "src": "/media/brands/jammy/7.png",
+        "width": 1574,
+        "height": 1099
+      },
+      {
+        "src": "/media/brands/jammy/8.png",
+        "width": 1564,
+        "height": 869
+      },
+      {
+        "src": "/media/brands/jammy/9.png",
+        "width": 1573,
+        "height": 866
+      },
+      {
+        "src": "/media/brands/jammy/10.png",
+        "width": 1569,
+        "height": 864
+      },
+      {
+        "src": "/media/brands/jammy/11.png",
+        "width": 1563,
+        "height": 750
+      }
+    ]
+  },
+  {
+    "id": "love-cocoa",
+    "title": "Love Cocoa",
+    "images": [
+      {
+        "src": "/media/brands/love-cocoa/1.png",
+        "width": 1342,
+        "height": 893
+      },
+      {
+        "src": "/media/brands/love-cocoa/2.png",
+        "width": 1335,
+        "height": 884
+      },
+      {
+        "src": "/media/brands/love-cocoa/3.png",
+        "width": 1338,
+        "height": 888
+      },
+      {
+        "src": "/media/brands/love-cocoa/4.png",
+        "width": 1339,
+        "height": 986
+      },
+      {
+        "src": "/media/brands/love-cocoa/5.png",
+        "width": 1345,
+        "height": 1077
+      },
+      {
+        "src": "/media/brands/love-cocoa/6.png",
+        "width": 1332,
+        "height": 1266
+      },
+      {
+        "src": "/media/brands/love-cocoa/7.png",
+        "width": 1341,
+        "height": 1071
+      },
+      {
+        "src": "/media/brands/love-cocoa/8.png",
+        "width": 1338,
+        "height": 977
+      },
+      {
+        "src": "/media/brands/love-cocoa/9.png",
+        "width": 1337,
+        "height": 1071
+      },
+      {
+        "src": "/media/brands/love-cocoa/10.png",
+        "width": 1338,
+        "height": 886
+      }
+    ]
+  },
+  {
+    "id": "outra-coisa",
+    "title": "Outra Coisa",
+    "images": [
+      {
+        "src": "/media/brands/outra-coisa/1.png",
+        "width": 1568,
+        "height": 1038
+      },
+      {
+        "src": "/media/brands/outra-coisa/2.png",
+        "width": 1571,
+        "height": 1044
+      },
+      {
+        "src": "/media/brands/outra-coisa/3.png",
+        "width": 1569,
+        "height": 694
+      },
+      {
+        "src": "/media/brands/outra-coisa/4.png",
+        "width": 1569,
+        "height": 1047
+      },
+      {
+        "src": "/media/brands/outra-coisa/5.png",
+        "width": 1573,
+        "height": 1046
+      },
+      {
+        "src": "/media/brands/outra-coisa/6.png",
+        "width": 1574,
+        "height": 1041
+      },
+      {
+        "src": "/media/brands/outra-coisa/7.png",
+        "width": 1572,
+        "height": 1048
+      },
+      {
+        "src": "/media/brands/outra-coisa/8.png",
+        "width": 1566,
+        "height": 1044
+      },
+      {
+        "src": "/media/brands/outra-coisa/9.png",
+        "width": 1569,
+        "height": 1041
+      },
+      {
+        "src": "/media/brands/outra-coisa/10.png",
+        "width": 1571,
+        "height": 1049
+      }
+    ]
+  },
+  {
+    "id": "connect-and-co",
+    "title": "Connect & Co",
+    "images": [
+      {
+        "src": "/media/brands/connect-and-co/1.png",
+        "width": 1569,
+        "height": 1109
+      },
+      {
+        "src": "/media/brands/connect-and-co/2.png",
+        "width": 1574,
+        "height": 1116
+      },
+      {
+        "src": "/media/brands/connect-and-co/3.png",
+        "width": 1575,
+        "height": 1115
+      },
+      {
+        "src": "/media/brands/connect-and-co/4.png",
+        "width": 1573,
+        "height": 1112
+      },
+      {
+        "src": "/media/brands/connect-and-co/5.png",
+        "width": 1575,
+        "height": 915
+      },
+      {
+        "src": "/media/brands/connect-and-co/6.png",
+        "width": 1574,
+        "height": 1112
+      },
+      {
+        "src": "/media/brands/connect-and-co/7.png",
+        "width": 1575,
+        "height": 1107
+      },
+      {
+        "src": "/media/brands/connect-and-co/8.png",
+        "width": 1571,
+        "height": 1110
+      },
+      {
+        "src": "/media/brands/connect-and-co/9.png",
+        "width": 1572,
+        "height": 1107
+      },
+      {
+        "src": "/media/brands/connect-and-co/10.png",
+        "width": 1572,
+        "height": 1112
+      },
+      {
+        "src": "/media/brands/connect-and-co/11.png",
+        "width": 1569,
+        "height": 1107
+      },
+      {
+        "src": "/media/brands/connect-and-co/12.png",
+        "width": 1571,
+        "height": 1112
+      },
+      {
+        "src": "/media/brands/connect-and-co/13.png",
+        "width": 1574,
+        "height": 1110
+      }
+    ]
+  },
+  {
+    "id": "neva",
+    "title": "n.éva",
+    "images": [
+      {
+        "src": "/media/brands/neva/1.png",
+        "width": 1572,
+        "height": 879
+      },
+      {
+        "src": "/media/brands/neva/2.png",
+        "width": 1563,
+        "height": 880
+      },
+      {
+        "src": "/media/brands/neva/3.png",
+        "width": 1563,
+        "height": 879
+      },
+      {
+        "src": "/media/brands/neva/4.png",
+        "width": 1568,
+        "height": 879
+      },
+      {
+        "src": "/media/brands/neva/5.png",
+        "width": 1575,
+        "height": 878
+      },
+      {
+        "src": "/media/brands/neva/6.png",
+        "width": 1569,
+        "height": 880
+      },
+      {
+        "src": "/media/brands/neva/7.png",
+        "width": 1565,
+        "height": 877
+      },
+      {
+        "src": "/media/brands/neva/8.png",
+        "width": 1569,
+        "height": 879
+      },
+      {
+        "src": "/media/brands/neva/9.png",
+        "width": 1571,
+        "height": 878
+      },
+      {
+        "src": "/media/brands/neva/10.png",
+        "width": 1569,
+        "height": 883
+      },
+      {
+        "src": "/media/brands/neva/11.png",
+        "width": 1575,
+        "height": 879
+      },
+      {
+        "src": "/media/brands/neva/12.png",
+        "width": 1566,
+        "height": 876
+      }
+    ]
+  }
+]
