@@ -174,7 +174,7 @@
       "category": "drama",
       "summary": "第一集 · 日语",
       "video": "/media/short-dramas/drama-ja-1.mp4",
-      "cover": "/media/designed-covers/sonohimade-poster.png",
+      "cover": "/media/designed-covers/drama-ja-1-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -271,7 +271,7 @@
       "category": "drama",
       "summary": "第一集 · 日语",
       "video": "/media/short-dramas/drama-ja-2.mp4",
-      "cover": "/media/designed-covers/drama-ja-2-poster.jpg",
+      "cover": "/media/designed-covers/drama-ja-2-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -368,7 +368,7 @@
       "category": "drama",
       "summary": "第一集 · 英语",
       "video": "/media/short-dramas/drama-en-1.mp4",
-      "cover": "/media/designed-covers/drama-en-1-poster.jpg",
+      "cover": "/media/designed-covers/drama-en-1-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -437,7 +437,7 @@
       "category": "drama",
       "summary": "第一集 · 英语",
       "video": "/media/short-dramas/drama-en-2.mp4",
-      "cover": "/media/designed-covers/drama-en-2-poster.jpg",
+      "cover": "/media/designed-covers/drama-en-2-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -510,7 +510,7 @@
       "category": "ad",
       "summary": "TVC广告",
       "video": "/media/commercial/ad-tvc-1.mp4",
-      "cover": "/media/designed-covers/ad-tvc-1-poster.jpg",
+      "cover": "/media/designed-covers/ad-tvc-1-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -579,7 +579,7 @@
       "category": "ad",
       "summary": "TVC广告",
       "video": "/media/commercial/ad-tvc-2.mp4",
-      "cover": "/media/designed-covers/ad-tvc-2-poster.jpg",
+      "cover": "/media/designed-covers/ad-tvc-2-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -640,7 +640,7 @@
       "category": "ad",
       "summary": "带货",
       "video": "/media/commercial/ad-product-1.mp4",
-      "cover": "/media/designed-covers/ad-product-1-poster.jpg",
+      "cover": "/media/designed-covers/ad-product-1-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -685,7 +685,7 @@
       "category": "ad",
       "summary": "带货",
       "video": "/media/commercial/ad-product-2.mp4",
-      "cover": "/media/designed-covers/ad-product-2-poster.jpg",
+      "cover": "/media/designed-covers/ad-product-2-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -738,7 +738,7 @@
       "category": "ad",
       "summary": "带货",
       "video": "/media/commercial/ad-product-3.mp4",
-      "cover": "/media/designed-covers/ad-product-3-poster.jpg",
+      "cover": "/media/designed-covers/ad-product-3-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -787,7 +787,7 @@
       "category": "ad",
       "summary": "带货",
       "video": "/media/commercial/ad-product-4.mp4",
-      "cover": "/media/designed-covers/ad-product-4-poster.jpg",
+      "cover": "/media/designed-covers/ad-product-4-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -844,7 +844,7 @@
       "category": "ad",
       "summary": "带货",
       "video": "/media/commercial/ad-product-5.mp4",
-      "cover": "/media/designed-covers/ad-product-5-poster.jpg",
+      "cover": "/media/designed-covers/ad-product-5-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -897,7 +897,7 @@
       "category": "ad",
       "summary": "带货",
       "video": "/media/commercial/ad-product-6.mp4",
-      "cover": "/media/designed-covers/ad-product-6-poster.jpg",
+      "cover": "/media/designed-covers/ad-product-6-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -950,7 +950,7 @@
       "category": "ad",
       "summary": "带货",
       "video": "/media/commercial/ad-product-7.mp4",
-      "cover": "/media/designed-covers/ad-product-7-poster.jpg",
+      "cover": "/media/designed-covers/ad-product-7-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -995,7 +995,7 @@
       "category": "drama",
       "summary": "AI短片",
       "video": "/media/short-dramas/shudao-nan.mp4",
-      "cover": "/media/designed-covers/shudao-nan-poster.jpg",
+      "cover": "/media/designed-covers/shudao-nan-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -1056,7 +1056,7 @@
       "category": "drama",
       "summary": "AI短片",
       "video": "/media/short-dramas/long-march-1934.mp4",
-      "cover": "/media/designed-covers/long-march-1934-poster.jpg",
+      "cover": "/media/designed-covers/long-march-1934-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -1105,7 +1105,7 @@
       "category": "creative",
       "summary": "AI影游",
       "video": "/media/creative/nation-competition.mp4",
-      "cover": "/media/designed-covers/nation-competition-poster.jpg",
+      "cover": "/media/designed-covers/nation-competition-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -1154,7 +1154,7 @@
       "category": "creative",
       "summary": "AI影游",
       "video": "/media/creative/call-me-the-boss.mp4",
-      "cover": "/media/designed-covers/call-me-the-boss-poster.jpg",
+      "cover": "/media/designed-covers/call-me-the-boss-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",
@@ -1211,7 +1211,7 @@
       "category": "creative",
       "summary": "AI影游",
       "video": "/media/creative/endless-winter.mp4",
-      "cover": "/media/designed-covers/endless-winter-poster.jpg",
+      "cover": "/media/designed-covers/endless-winter-cover-v2.jpg",
       "production": [
         {
           "title": "剧本",

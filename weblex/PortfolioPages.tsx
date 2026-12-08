@@ -275,9 +275,15 @@ export function AboutPage() {
         <div>
         <h2>工作经历</h2>
         <ul className="experience-list">
-          {profile.workExperience.map(({ company, role, responsibilities }) => (
+          {profile.workExperience.map(({ company, role, period, responsibilities }) => (
             <li key={company}>
-              <h3>{company}<span className="experience-role">{role}</span></h3>
+              <h3>
+                {company}
+                <span className="experience-position">
+                  <span className="experience-role">{role}</span>
+                  <span className="experience-period">{period}</span>
+                </span>
+              </h3>
               <ul className="experience-responsibilities">
                 {responsibilities.map(item => <li key={item}>{item}</li>)}
               </ul>

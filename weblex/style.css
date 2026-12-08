@@ -201,9 +201,11 @@ h2 { font-size: 23px; font-weight: 650; }
   .profile-portrait { max-width: 320px; justify-self: center; }
 }
 
-.experience-role { display: inline-block; margin-inline-start: 12px; color: var(--lime); font-size: 14px; }
+.experience-position { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-inline-start: 12px; font-size: 14px; }
+.experience-role { color: var(--lime); }
+.experience-period { color: var(--quiet); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .experience-responsibilities { list-style: disc; padding-inline-start: 1.2em; margin-top: 8px; color: var(--body); line-height: 1.65; }
 .experience-responsibilities li::marker { color: var(--lime); }
 @media (max-width: 620px) {
-  .experience-role { display: block; margin-inline-start: 0; }
+  .experience-position { display: flex; margin-inline-start: 0; }
 }
