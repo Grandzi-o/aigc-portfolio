@@ -12,7 +12,7 @@ const categories = [
   ['creative', 'AI影游 / 创意视频'],
 ] as const
 type Picture = { src: string; alt: string }
-type BrandPicture = { src: string; width: number; height: number; trimTop?: number; trimBottom?: number }
+type BrandPicture = { src: string; width: number; height: number }
 type Brand = { id: string; title: string; images: BrandPicture[] }
 type ProductionSection = { title: string; document?: string; images?: Picture[] }
 type Work = {
@@ -202,14 +202,8 @@ export function CasesPage() {
     {selected && <Dialog title={selected.title} onClose={() => setSelected(undefined)}>
       <div className="brand-gallery">
         {selected.images.map((image, index) => (
-          <div className="brand-image" key={image.src}>
-            <img src={media(image.src)} width={image.width} height={image.height}
-              style={{
-                marginTop: image.trimTop ? `-${100 * image.trimTop / image.width}%` : undefined,
-                marginBottom: image.trimBottom ? `-${100 * image.trimBottom / image.width}%` : undefined,
-              }}
-              alt={selected.title + ' · 图片 ' + (index + 1)} loading={index === 0 ? 'eager' : 'lazy'} />
-          </div>
+          <img key={image.src} src={media(image.src)} width={image.width} height={image.height}
+            alt={selected.title + ' · 图片 ' + (index + 1)} loading={index === 0 ? 'eager' : 'lazy'} />
         ))}
       </div>
     </Dialog>}
